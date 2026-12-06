@@ -499,19 +499,12 @@ const DEST = {pn:"Papá Noel · Madrid", al:"Papá Noel · Algeciras", rm:"Reyes
 const ITEMS = [
  {id:"arco", name:"Arco de escalada con cojín", dest:"pn", why:"Para gatear por debajo, trepar cuando empiece a ponerse de pie y, dado la vuelta, como balancín. Es grande: mejor que se quede en Madrid.", opts:[
   {n:"Arco Montessori de madera con cojín (Deryan)", store:"Decathlon", url:"https://www.decathlon.es/es/search?Ntt=arco%20escalada%20madera%20cojin%20montessori%20negro", price:54.95,
-   pro:["Incluye cojín: sirve también de balancín","Precio contenido para madera maciza","30 días de devolución"], con:["Lo vende un tercero (Deryan) y solo tiene 1 opinión","No indica carga máxima ni norma EN 71 en la ficha"], v:"Tu elección es buena calidad-precio. Pide al vendedor la norma EN 71 antes de comprarlo."},
-  {n:"NORTHIO arco 2 en 1 con cojín", store:"MediaMarkt", url:"https://www.mediamarkt.es/es/search.html?query=northio%20arco%20escalada", price:null,
-   pro:["Madera maciza, cojín de algodón con cintas","Medidas claras: 81 × 50 × 38,5 cm"], con:["A partir de 1 año","Precio por confirmar"]},
-  {n:"Goodevas arco + cojín", store:"Goodevas", url:"https://goodevas.com/es-es/search?q=arco", price:149,
-   pro:["Marca especializada, cojín 100 % algodón"], con:["Casi el triple: solo si buscáis acabado premium"]}
+   pro:["Incluye cojín: sirve también de balancín","Precio contenido para madera maciza","30 días de devolución"], con:["Lo vende un tercero (Deryan) y solo tiene 1 opinión","No indica carga máxima ni norma EN 71 en la ficha"], v:"Tu elección es buena calidad-precio. Pide al vendedor la norma EN 71 antes de comprarlo."}
  ]},
  {id:"saco", name:"Saco de dormir con perneras", dest:"pn", why:"Para el invierno en Madrid. Con mangas que se quitan también os vale en Algeciras, que es más templado.", opts:[
-  {n:"MOEMOE 2,5 TOG con perneras, talla 75–85 cm", store:"Amazon", url:"https://www.amazon.es/s?k=MOEMOE+saco+dormir+piernas+2.5+tog+mangas+desmontables", price:28.99,
-   pro:["2,5 TOG: para habitaciones de 16–18 °C","Mangas desmontables: Madrid con mangas, Algeciras sin ellas","Talla por altura (75–85 cm) que le dura más allá del año"], con:["Marca poco conocida"], v:"Recomendado: la talla y el abrigo encajan con su edad y con los dos sitios."},
-  {n:"Meyco saco-mono con perneras, TOG 2,0, talla 80 cm", store:"El Corte Inglés", url:"https://www.elcorteingles.es/search-nwx/1/?s=meyco%20saco%20piernas", price:null,
-   pro:["Marca europea, algodón 100 %","Talla 80 cm pensada para 7–12 meses"], con:["Sin mangas","Precio por confirmar"]},
-  {n:"El saco de tu lista", store:"Amazon", url:AMZ("B07X8WNYKH"), price:null,
-   pro:["El que teníais elegido"], con:["No he podido abrir la ficha: comprueba que sea 2,5 TOG y talla por altura"]}
+  {n:"Mosebears con perneras y mangas desmontables (el de tu lista)", store:"Amazon", url:AMZ("B07X8WNYKH"), price:null,
+   pro:["El que teníais elegido","Mangas desmontables: Madrid con mangas, Algeciras sin ellas","Algodón, con cremallera doble para cambiar el pañal"],
+   con:["Precio según la talla"], warn:"Ojo: el enlace abre la talla de 3–4 años. Elegid la de su altura (75–85 cm)."}
  ]},
  {id:"trona", name:"Trona de viaje", dest:"pn", why:"Para comer en casa de la familia en Algeciras y en restaurantes. Que llegue antes del 26 para llevarla.", opts:[
   {n:"Asalvo trona de viaje Erizo", store:"Amazon", url:AMZ("B0CYY3G9TC"), price:32,
@@ -531,9 +524,7 @@ const ITEMS = [
   {n:"MS BabyWorld asiento antideslizante con temperatura, 6–24 meses (el de tu lista)", store:"Amazon", url:AMZ("B0G159MRXV"), price:null,
    pro:["El que teníais elegido","Para bebés que ya se sientan","Indicador de temperatura del agua"], con:["Precio por confirmar"], v:"Encaja con sus 9 meses."},
   {n:"Asiento de baño sin marca (rosa)", store:"Amazon", url:AMZ("B0H147YBRJ"), price:null,
-   pro:["Asiento de baño con respaldo"], con:["Sin marca","Precio por confirmar"]},
-  {n:"BBCare asiento con indicador de agua caliente", store:"Amazon", url:"https://www.amazon.es/s?k=BBCare+asiento+ba%C3%B1o+indicador", price:null,
-   pro:["Barra en T y respaldo","Indicador de agua demasiado caliente"], con:["Precio por confirmar"]}
+   pro:["Asiento de baño con respaldo"], con:["Sin marca","Precio por confirmar"]}
  ]},
  {id:"neceser", name:"Neceser de viaje Suavinex", dest:"pn", why:"Para el viaje: gel-champú, loción, crema del pañal y colonia en tamaño viaje.", opts:[
   {n:"Suavinex neceser de viaje (farmacia online)", store:"Promofarma", url:"https://www.promofarma.com/search?q=suavinex%20neceser%20viaje", price:18.90,
@@ -619,7 +610,7 @@ const MINE = new Set(store.get("carta2-mias", []));   // sorpresas que ha marcad
 let myName = store.get("carta2-nombre", "");
 let filter = "all", openId = null, formFor = null;   // filter: "all" | "free" | "taken"
 // Option photos saved in fotos/<gift id>-<option index>.jpg (options without one show the gift drawing)
-const PHOTOS = new Set(["arco-0","saco-2","trona-0","trona-1","sacosilla-0","sacosilla-1","sacosilla-2","bano-0","bano-1",
+const PHOTOS = new Set(["arco-0","saco-0","trona-0","trona-1","sacosilla-0","sacosilla-1","sacosilla-2","bano-0","bano-1",
  "neceser-0","neceser-1","sofa-0","estanteria-0","estanteria-1","busy-0","apilables-0","apilables-1","juguete-0","juguete-1","juguete-2"]);
 const FILTERS = [{k:"all", t:"Todos"}, {k:"free", t:"Libres"}, {k:"taken", t:"Reservados"}];
 const passes = s => filter === "all" || (filter === "free" ? !taken(s) : taken(s));
