@@ -344,14 +344,13 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
 .dot{width:9px;height:9px;border-radius:50%;background:#c9a14a;flex:none;margin-top:5px}
 .dot.live{background:#2fa35e}.dot.off{background:#b9b0a4}
 .retry{border:0;background:none;color:var(--red);font-weight:600;text-decoration:underline;padding:0}
-/* Barra pegajosa: saltar a cada sección y ocultar lo que ya tiene dueño */
-.bar{position:sticky;top:0;z-index:5;margin:16px -14px 0;padding:10px 14px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.bar::-webkit-scrollbar{display:none}
+/* Sticky status filter: all / still free / already reserved (reserved, bought or wrapped) */
+.bar{position:sticky;top:0;z-index:5;margin:16px -14px 0;padding:10px 14px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px}
 @media(min-width:600px){.bar{margin:18px -28px 0;padding:10px 28px}}
-.bar a,.bar button{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border-radius:99px;border:1.5px solid var(--line);background:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
-.bar a b{background:var(--paper2);border-radius:99px;padding:0 7px;font-size:12px}
-.bar svg{width:20px;height:20px}
+.bar button{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 8px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.bar button b{background:var(--paper2);border-radius:99px;padding:0 7px;font-size:12px}
 .bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar button[aria-pressed=true] b{background:#ffffff2e}
 </style>
 <main>
  <div class="frame"><div class="paper">
@@ -362,7 +361,7 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
    <div class="cane"><i id="cane"></i></div>
   </div>
   <p class="sync" id="sync"><span class="dot" id="dot"></span><span id="syncTxt">Cargando la lista…</span></p>
-  <nav class="bar" id="bar" aria-label="Secciones"></nav>
+  <nav class="bar" id="bar" aria-label="Filtrar regalos"></nav>
   <div id="list"></div>
   <details class="addbox" id="addbox">
    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Añadir otro regalo a la carta</summary>
@@ -415,8 +414,25 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
 .rf label{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;width:100%}
 .det{border-top:1.5px dashed var(--line);padding:12px;background:var(--paper)}
 .why{font-size:14px;color:var(--mute)}
-.opts{display:grid;gap:8px;margin-top:10px}
 .opt{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;cursor:pointer}
+/* Options carousel: one photo card per option, swipe with snap; the next card peeks in */
+.cw{position:relative;margin-top:10px}
+.carr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -12px;padding:4px 12px 8px;scrollbar-width:none}
+.carr::-webkit-scrollbar{display:none}
+.carr .opt{flex:0 0 84%;scroll-snap-align:center;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.carr .opt:only-child{flex-basis:100%}
+@media(min-width:600px){.carr .opt{flex-basis:300px}.carr .opt:only-child{flex-basis:100%}}
+.ph{aspect-ratio:3/2;background:#fff;display:grid;place-items:center;border-bottom:1.5px solid var(--line)}
+.ph img{display:block;width:100%;height:100%;object-fit:contain}
+.ph.none{background:var(--paper2);color:var(--red)}
+.ph.none svg{width:38%;height:auto;opacity:.8}
+.ob{padding:10px 12px 12px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s,background .2s}
+.dots i.on{width:18px;background:var(--red)}
+.cnav{display:none}
+@media(hover:hover){.cnav{display:grid;place-items:center;position:absolute;z-index:1;top:calc(50% - 30px);width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 2px 8px #0002;font-size:18px;padding:0}
+ .cnav.prev{left:-8px}.cnav.next{right:-8px}.cnav:disabled{opacity:0;pointer-events:none}}
 .opt.on{border-color:var(--red);box-shadow:0 0 0 3px #b3261e1f}
 .ot{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .on-badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
@@ -601,7 +617,12 @@ let EXTRAS = store.get("carta2-extras", []);
 const S = store.get("carta2-estado", {});
 const MINE = new Set(store.get("carta2-mias", []));   // sorpresas que ha marcado este móvil
 let myName = store.get("carta2-nombre", "");
-let hideTaken = false, openId = null, formFor = null;
+let filter = "all", openId = null, formFor = null;   // filter: "all" | "free" | "taken"
+// Option photos saved in fotos/<gift id>-<option index>.jpg (options without one show the gift drawing)
+const PHOTOS = new Set(["arco-0","saco-2","trona-0","trona-1","sacosilla-0","sacosilla-1","sacosilla-2","bano-0","bano-1",
+ "neceser-0","neceser-1","sofa-0","estanteria-0","estanteria-1","busy-0","apilables-0","apilables-1","juguete-0","juguete-1","juguete-2"]);
+const FILTERS = [{k:"all", t:"Todos"}, {k:"free", t:"Libres"}, {k:"taken", t:"Reservados"}];
+const passes = s => filter === "all" || (filter === "free" ? !taken(s) : taken(s));
 const list = () => ITEMS.concat(EXTRAS.map(x => ({id:x.id, name:x.name, dest:x.dest, extra:true,
  why: x.por ? `Lo ha añadido ${x.por}.` : "Añadido a la carta.",
  opts:[{n:x.name, store:x.store || "", url:x.url, price:x.price, pro:[], con:[]}]})));
@@ -631,14 +652,22 @@ function detHTML(it, s){
  const h = hidden(it, s);
  return `<div class="det">
   <p class="why">${esc(it.why)}</p>
-  <div class="opts">${it.opts.map((o,j) => `
+  <div class="cw">
+  ${it.opts.length > 1 ? `<button class="cnav prev" type="button" data-step="-1" aria-label="Opción anterior">←</button><button class="cnav next" type="button" data-step="1" aria-label="Opción siguiente">→</button>` : ""}
+  <div class="carr" data-for="${it.id}" role="radiogroup" aria-label="Opciones de ${esc(it.name)}">${it.opts.map((o,j) => `
    <div class="opt${j === s.sel ? " on" : ""}" data-it="${it.id}" data-j="${j}" role="radio" aria-checked="${j === s.sel}" tabindex="0">
+    ${PHOTOS.has(`${it.id}-${j}`) ? `<div class="ph"><img src="fotos/${it.id}-${j}.jpg" alt="${esc(o.n)}" loading="lazy" width="600" height="600"></div>`
+     : `<div class="ph none">${ICON[it.id] || ICON.regalo}</div>`}
+    <div class="ob">
     <div class="ot"><span class="on-badge">${j === s.sel ? "Elegido" : (j === 0 ? "Recomendado" : "Alternativa")}</span><span class="oprice${o.price == null ? " tbd" : ""}">${eur(o.price)}</span></div>
     <p class="oname">${esc(o.n)}</p>
     ${o.url ? `<p class="meta"><a href="${esc(o.url)}" target="_blank" rel="noopener">Ver en ${esc(o.store || "la tienda")}</a></p>` : ""}
     ${o.pro.length || o.con.length ? `<ul class="pc">${o.pro.map(x => `<li class="p">${esc(x)}</li>`).join("")}${o.con.map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>` : ""}
     ${o.v ? `<p class="verdict"><b>Por qué:</b> ${esc(o.v)}</p>` : ""}${o.warn ? `<p class="warn">${esc(o.warn)}</p>` : ""}
+    </div>
    </div>`).join("")}</div>
+  ${it.opts.length > 1 ? `<div class="dots" aria-hidden="true">${it.opts.map(() => "<i></i>").join("")}</div>` : ""}
+  </div>
   <div class="ctl">
    <label>Estado<select data-f="st">${STATUS.map(x => `<option${x === s.st ? " selected" : ""}>${x}</option>`).join("")}</select></label>
    <label>Quién lo regala<input data-f="por" maxlength="40" value="${h ? "Es sorpresa" : esc(s.por)}" ${h ? "disabled" : ""} placeholder="Nombre"></label>
@@ -670,17 +699,22 @@ function render(){
  let html = "";
  SECTIONS.forEach(sec => {
   const items = L.filter(it => st(it).dest === sec.k);
-  const vis = items.filter(it => !hideTaken || !taken(st(it)));
+  const vis = items.filter(it => passes(st(it)));
+  if (filter !== "all" && !vis.length) return;   // with a filter on, skip sections left empty
   html += `<section class="sec" id="sec-${sec.k}"><div class="sh">${sec.ico}<div><h2>${sec.t}</h2><p>${sec.sub} · ${items.filter(it => !taken(st(it))).length} por reservar</p></div></div>
-   ${vis.map(cardHTML).join("") || `<p class="empty">${items.length ? "Todo reservado aquí." : "Nada en esta sección."}</p>`}</section>`;
+   ${vis.map(cardHTML).join("") || `<p class="empty">Nada en esta sección.</p>`}</section>`;
  });
+ if (!html) html = `<p class="empty">${filter === "free" ? "¡Ya está todo reservado!" : "Todavía no hay nada reservado."}</p>`;
  const ae = document.activeElement, keep = ae && ae.dataset && ae.dataset.f && ae.closest(".g") ? [ae.closest(".g").dataset.id, ae.dataset.f, ae.selectionStart] : null;
+ const oldCarr = document.querySelector(".carr"), carrScroll = oldCarr && oldCarr.dataset.for === openId ? oldCarr.scrollLeft : null;
  document.getElementById("list").innerHTML = html;
+ const carr = document.querySelector(".carr");
+ if (carr) wireCarousel(carr, carrScroll);
  if (keep) { const el = document.querySelector(`#g-${keep[0]} [data-f="${keep[1]}"]`); if (el) { el.focus(); try { el.setSelectionRange(keep[2], keep[2]); } catch (e) {} } }
  if (formFor) { const f = document.querySelector(`[data-rf="${formFor}"] input[name=who]`); if (f && !keep) f.focus(); }
- // Barra de secciones y resumen
- document.getElementById("bar").innerHTML = SECTIONS.map(sec => { const n = L.filter(it => st(it).dest === sec.k && !taken(st(it))).length;
-  return `<a href="#sec-${sec.k}">${sec.ico}${sec.short}<b>${n}</b></a>`; }).join("") + `<button type="button" id="hide" aria-pressed="${hideTaken}">Ocultar lo reservado</button>`;
+ // Filtro y resumen
+ const nFree = L.filter(it => !taken(st(it))).length, count = {all: L.length, free: nFree, taken: L.length - nFree};
+ document.getElementById("bar").innerHTML = FILTERS.map(f => `<button type="button" data-filter="${f.k}" aria-pressed="${filter === f.k}">${f.t}<b>${count[f.k]}</b></button>`).join("");
  const got = L.filter(it => taken(st(it))).length; let tot = 0, unk = 0;
  L.forEach(it => { const p = priceOf(it, st(it)); if (p == null) unk++; else tot += p; });
  document.getElementById("sBig").innerHTML = `${got}<small>/${L.length}</small>`;
@@ -722,7 +756,24 @@ listEl.addEventListener("input", e => { const f = e.target.dataset.f; if (!["por
  const v = f === "pago" ? num(e.target.value) : e.target.value.slice(0, f === "nota" ? 300 : 40);
  change(it, {[f]: v}, null, true);
 });
-document.getElementById("bar").addEventListener("click", e => { if (e.target.closest("#hide")) { hideTaken = !hideTaken; render(); } });
+document.getElementById("bar").addEventListener("click", e => { const b = e.target.closest("[data-filter]"); if (!b || b.dataset.filter === filter) return;
+ filter = b.dataset.filter; render(); });
+
+// Carrusel de opciones: puntos, flechas (ordenador) y posición que sobrevive al repintado
+function wireCarousel(c, scroll){
+ const cards = [...c.children], wrap = c.parentElement, dots = wrap.querySelectorAll(".dots i");
+ const prev = wrap.querySelector(".cnav.prev"), next = wrap.querySelector(".cnav.next");
+ const left = el => el.offsetLeft - c.offsetLeft - (c.clientWidth - el.offsetWidth) / 2;
+ if (scroll != null) c.scrollLeft = scroll;
+ else { const on = c.querySelector(".opt.on"); c.scrollLeft = on ? left(on) : 0; }
+ const current = () => { let k = 0, best = Infinity; cards.forEach((el, i) => { const d = Math.abs(left(el) - c.scrollLeft); if (d < best) { best = d; k = i; } }); return k; };
+ const paint = () => { const k = current(); dots.forEach((d, i) => d.classList.toggle("on", i === k));
+  if (prev) prev.disabled = k === 0; if (next) next.disabled = k === cards.length - 1; };
+ let raf = 0; c.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, {passive:true});
+ wrap.querySelectorAll(".cnav").forEach(b => b.addEventListener("click", () => {
+  const k = Math.min(Math.max(current() + +b.dataset.step, 0), cards.length - 1); c.scrollTo({left: left(cards[k]), behavior: "smooth"}); }));
+ paint();
+}
 
 // Aplica un cambio, lo guarda y lo envía a la lista compartida
 function change(it, patch, fromEl, quiet){
