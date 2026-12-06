@@ -481,7 +481,7 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
  <details><summary>Antes de comprar</summary>
   <p>Tallas: los sacos van por altura, no por edad. Ahora usa ropa de 9–12 meses, así que la talla de 75–85 cm (o 80 cm) le sirve ahora y hasta pasado el año.</p>
   <p>Seguridad: ancla la estantería a la pared. El asiento de baño no es un dispositivo de seguridad: nunca le dejes solo en el agua. Vigila el arco y las piezas de velcro del libro.</p>
-  <p>Precios consultados el 6 de diciembre de 2026. Los que pone "sin precio" no se han podido ver: quien lo compre puede escribir lo que le costó.</p>
+  <p>Precios consultados el 6 y el 7 de diciembre de 2026. Los que pone "sin precio" no se han podido ver: quien lo compre puede escribir lo que le costó.</p>
  </details>
  <button class="btn" id="copy" type="button">Copiar la lista para WhatsApp</button>
  <p id="msg" role="status"></p>
@@ -499,18 +499,34 @@ const DEST = {pn:"Papá Noel · Madrid", al:"Papá Noel · Algeciras", rm:"Reyes
 const ITEMS = [
  {id:"arco", name:"Arco de escalada con cojín", dest:"pn", why:"Para gatear por debajo, trepar cuando empiece a ponerse de pie y, dado la vuelta, como balancín. Es grande: mejor que se quede en Madrid.", opts:[
   {n:"Arco Montessori de madera con cojín (Deryan)", store:"Decathlon", url:"https://www.decathlon.es/es/search?Ntt=arco%20escalada%20madera%20cojin%20montessori%20negro", price:54.95,
-   pro:["Incluye cojín: sirve también de balancín","Precio contenido para madera maciza","30 días de devolución"], con:["Lo vende un tercero (Deryan) y solo tiene 1 opinión","No indica carga máxima ni norma EN 71 en la ficha"], v:"Tu elección es buena calidad-precio. Pide al vendedor la norma EN 71 antes de comprarlo."}
+   pro:["Incluye cojín: sirve también de balancín","Precio contenido para madera maciza","30 días de devolución"], con:["Lo vende un tercero (Deryan) y solo tiene 1 opinión","No indica carga máxima ni norma EN 71 en la ficha"], v:"Tu elección es buena calidad-precio. Pide al vendedor la norma EN 71 antes de comprarlo."},
+  {n:"RELAX4LIFE arco 3 en 1 con cojín extraíble", store:"Amazon", url:AMZ("B0BYJRGP9L"), price:69.99,
+   pro:["Cojín de algodón extraíble: también balancín","Bordes redondeados y correas del cojín sujetas"], con:["Pocas opiniones (8)"]},
+  {n:"AIYAPLAY arco 2 en 1 y caballito balancín", store:"Amazon", url:AMZ("B0G3NNSLXX"), price:44.99,
+   pro:["Madera maciza con bordes suaves","Se convierte en balancín, con asas"], con:["Sin cojín","Muy pocas opiniones (3)"]},
+  {n:"LEADZM arco 5 en 1 con cojín y mesa sensorial", store:"Amazon", url:AMZ("B0FH1QFF7J"), price:74.99,
+   pro:["Cojín de algodón: se convierte en mecedora","Incluye mesa sensorial con bandeja plegable y pizarra"], con:["El más caro de los cuatro","Pocas opiniones (17)"]}
  ]},
  {id:"saco", name:"Saco de dormir con perneras", dest:"pn", why:"Para el invierno en Madrid. Con mangas que se quitan también os vale en Algeciras, que es más templado.", opts:[
   {n:"Mosebears con perneras y mangas desmontables (el de tu lista)", store:"Amazon", url:AMZ("B07X8WNYKH"), price:null,
    pro:["El que teníais elegido","Mangas desmontables: Madrid con mangas, Algeciras sin ellas","Algodón, con cremallera doble para cambiar el pañal"],
-   con:["Precio según la talla"], warn:"Ojo: el enlace abre la talla de 3–4 años. Elegid la de su altura (75–85 cm)."}
+   con:["Precio según la talla"], warn:"Ojo: el enlace abre la talla de 3–4 años. Elegid la de su altura (75–85 cm)."},
+  {n:"Mosebears 2,5 TOG con piernas, 6–18 meses", store:"Amazon", url:AMZ("B0CN8Y7ZSX"), price:22.99,
+   pro:["Misma marca, en talla de 6–18 meses","2,5 TOG: abrigo de invierno","Muy bien valorado (más de 1.900 opiniones)"], con:["Sin mangas desmontables"]},
+  {n:"Unnivoll 2,5 TOG con pies y mangas desmontables", store:"Amazon", url:AMZ("B0D8B8CXQP"), price:27.99,
+   pro:["Algodón, 2,5 TOG","Mangas desmontables","Cremallera de doble sentido para el pañal"], con:["Precio según la talla"], warn:"El enlace abre la talla de 70 cm: elegid la de su altura (75–85 cm)."},
+  {n:"Chilsuessy con pies y manga larga desmontable", store:"Amazon", url:AMZ("B0FR9JGD4L"), price:32.39,
+   pro:["Perneras y mangas desmontables","Fibra de bambú natural"], con:["Pocas opiniones (53)","La ficha no indica los TOG"], warn:"Elegid la talla de su altura (75–85 cm) y el color."}
  ]},
  {id:"trona", name:"Trona de viaje", dest:"pn", why:"Para comer en casa de la familia en Algeciras y en restaurantes. Que llegue antes del 26 para llevarla.", opts:[
   {n:"Asalvo trona de viaje Erizo", store:"Amazon", url:AMZ("B0CYY3G9TC"), price:32,
    pro:["Pesa menos de 1 kg y se pliega","Arnés de seguridad","Se ata a cualquier silla"], con:["Precio entre 29 y 36 € según el día"], v:"Buena elección: ligera, barata y de una marca española con repuestos."},
   {n:"Asalvo trona de viaje Hummus", store:"Carrefour", url:"https://www.carrefour.es/?q=asalvo%20trona%20viaje", price:27.99,
-   pro:["Cumple la norma EN 16120","Recogida en tienda gratis"], con:["Solo si os gusta más el diseño"]}
+   pro:["Cumple la norma EN 16120","Recogida en tienda gratis"], con:["Solo si os gusta más el diseño"]},
+  {n:"Nuby elevador de silla plegable con bolsillo", store:"Amazon", url:AMZ("B0D4ZM7M3T"), price:24.99,
+   pro:["Se pliega en una bolsa ligera","De 6 a 36 meses (hasta 15 kg), cinturón de 3 puntos","Funda lavable a máquina; más de 3.700 opiniones"], con:["Sin respaldo alto"]},
+  {n:"Jané Booster, trona portátil de viaje", store:"Amazon", url:AMZ("B0D9BF13GF"), price:42.84,
+   pro:["Marca conocida; de 6 a 36 meses (hasta 15 kg)","Se fija al asiento y al respaldo de la silla","Compartimento para baberos y pañales"], con:["La más cara de las cuatro"]}
  ]},
  {id:"sacosilla", name:"Saco de silla de paseo", dest:"pn", why:"Para los paseos de invierno. Mejor para Papá Noel: en Reyes ya ha pasado medio invierno.", opts:[
   {n:"Jané Nest universal", store:"El Corte Inglés", url:"https://www.elcorteingles.es/search-nwx/1/?s=jane%20saco%20nest", price:null,
@@ -524,41 +540,79 @@ const ITEMS = [
   {n:"MS BabyWorld asiento antideslizante con temperatura, 6–24 meses (el de tu lista)", store:"Amazon", url:AMZ("B0G159MRXV"), price:null,
    pro:["El que teníais elegido","Para bebés que ya se sientan","Indicador de temperatura del agua"], con:["Precio por confirmar"], v:"Encaja con sus 9 meses."},
   {n:"Asiento de baño sin marca (rosa)", store:"Amazon", url:AMZ("B0H147YBRJ"), price:null,
-   pro:["Asiento de baño con respaldo"], con:["Sin marca","Precio por confirmar"]}
+   pro:["Asiento de baño con respaldo"], con:["Sin marca","Precio por confirmar"]},
+  {n:"Aragallant asiento de baño 6+ meses con 4 ventosas", store:"Amazon", url:AMZ("B0F23ZFS3X"), price:33.19,
+   pro:["Cubierto de silicona suave","4 ventosas para bañera o ducha","Incluye juguetes para el agua"], con:["Sin indicador de temperatura"]},
+  {n:"Bebeconfort asiento de baño giratorio", store:"Amazon", url:AMZ("B0CSNTQ6QB"), price:24.99,
+   pro:["Gira 360° para lavarle mejor","Respaldo ergonómico y 4 ventosas","Marca conocida, más de 2.300 opiniones"], con:["Sin indicador de temperatura"], warn:"Solo hasta 10 kg: le durará poco."}
  ]},
- {id:"neceser", name:"Neceser de viaje Suavinex", dest:"pn", why:"Para el viaje: gel-champú, loción, crema del pañal y colonia en tamaño viaje.", opts:[
+ {id:"neceser", name:"Neceser de viaje", dest:"pn", why:"Para el viaje: gel, loción y crema del pañal en tamaño viaje.", opts:[
   {n:"Suavinex neceser de viaje (farmacia online)", store:"Promofarma", url:"https://www.promofarma.com/search?q=suavinex%20neceser%20viaje", price:18.90,
    pro:["Gel-champú 100 ml, loción 100 ml, pomada del pañal 75 ml y colonia 50 ml","Más barato que en farmacia física"], con:["Pocas unidades a ese precio"], v:"El mismo pack se encuentra en farmacias online por 19–20 €."},
   {n:"El pack de tu lista", store:"Amazon", url:AMZ("B088RYMGJZ"), price:null,
-   pro:["El que teníais elegido"], con:["No he podido ver el precio"]}
+   pro:["El que teníais elegido"], con:["No he podido ver el precio"]},
+  {n:"Mustela neceser Blue Indispensable", store:"Amazon", url:AMZ("B0778VCWHS"), price:26.15,
+   pro:["Crema del pañal 50 ml, agua limpiadora 100 ml","Gel de lavanda 100 ml y leche corporal 100 ml"], con:["Sin colonia"]},
+  {n:"Suavinex neceser canastilla de tela", store:"Amazon", url:AMZ("B0H94GVHVG"), price:23.85,
+   pro:["Gel-champú 100 ml, loción hidratante 100 ml","Crema del pañal 30 ml y colonia 50 ml"], con:["Pensado como canastilla de recién nacido"]}
  ]},
  {id:"sofa", name:"Sofá infantil convertible", dest:"pn", why:"He supuesto que tu enlace de MAMIZO es un sofá infantil que se convierte en cama o tumbona: compruébalo. Es voluminoso, mejor en Madrid.", opts:[
   {n:"El de tu lista (MAMIZO)", store:"Amazon", url:AMZ("B0HPDY2YQ5"), price:null,
-   pro:["Funda extraíble y lavable (según el título)"], con:["No he podido abrir la ficha","MAMIZO tiene pocas opiniones en general"], v:"Antes de comprarlo, mira la edad mínima: muchos son a partir de 1 año."}
+   pro:["Funda extraíble y lavable (según el título)"], con:["No he podido abrir la ficha","MAMIZO tiene pocas opiniones en general"], v:"Antes de comprarlo, mira la edad mínima: muchos son a partir de 1 año."},
+  {n:"MISIOO Cubie, sillón plegable de pana", store:"Amazon", url:AMZ("B0GWQBTHM5"), price:55.99,
+   pro:["Sillón que se despliega para tumbarse","Funda de pana suave","Medidas de niño: 47 × 42 × 39 cm"], con:["Pocas opiniones (66)"]},
+  {n:"KidBloom sofá infantil 3 en 1", store:"Amazon", url:AMZ("B0F59RJW55"), price:60.99,
+   pro:["Sillón, tumbona o cama","Espuma de alta densidad, ligero","Funda de peluche con cremallera, lavable"], con:["La marca lo indica para 1–3 años"]}
  ]},
  {id:"estanteria", name:"Estantería de libros", dest:"pn", why:"Para que vea las portadas y elija sus cuentos. Es mueble: mejor en Madrid.", opts:[
   {n:"MHJY doble cara con bolsillos de tela (la de tu lista)", store:"Amazon", url:AMZ("B0FLDRCTYV"), price:null,
    pro:["Doble cara, 4 niveles","Con asa para moverla"], con:["Precio por confirmar","Ánclala a la pared aunque sea baja"], v:"Buena idea: los libros de frente son lo que mejor funciona a esta edad."},
   {n:"Wdmiya en forma de elefante, 4 niveles", store:"Amazon", url:"https://www.amazon.es/s?k=Wdmiya+estanteria+infantil+elefante", price:null,
-   pro:["Diseño infantil, madera"], con:["Precio por confirmar"]}
+   pro:["Diseño infantil, madera"], con:["Precio por confirmar"]},
+  {n:"SONGMICS librería infantil de tela, 4 niveles", store:"Amazon", url:AMZ("B0H881XZ3Z"), price:18.69,
+   pro:["60 cm de alto: llega solo a sus cuentos","Portadas a la vista","La más barata"], con:["Estructura de tubo de acero y tela, no madera"]},
+  {n:"Librería Montessori de madera, doble cara", store:"Amazon", url:AMZ("B0FV2YYBW6"), price:32.99,
+   pro:["Madera maciza de pino y tela oxford","Doble cara, 4 niveles","Patas antideslizantes"], con:["Más pequeña: 43 × 34 × 34 cm"]}
  ]},
  {id:"busy", name:"Libro de actividades (busy book)", dest:"rm", why:"Pequeño y ligero: perfecto para el viaje de vuelta del día 8.", opts:[
   {n:"hahaland busy book (el de tu lista)", store:"Amazon", url:AMZ("B0H2H42MGN"), price:null,
-   pro:["Muy bien valorado para viajes y restaurantes","Tela, sin pilas"], con:["Desde 12 meses","Las piezas de velcro se pierden: supervisa"], v:"Buen regalo de Reyes: le durará hasta los 2–3 años."}
+   pro:["Muy bien valorado para viajes y restaurantes","Tela, sin pilas"], con:["Desde 12 meses","Las piezas de velcro se pierden: supervisa"], v:"Buen regalo de Reyes: le durará hasta los 2–3 años."},
+  {n:"Busy Board Monster 20 en 1 con doble sujeción", store:"Amazon", url:AMZ("B0DPQN3LKM"), price:26.99,
+   pro:["10 paneles con más de 20 actividades","Doble sujeción: se pierden menos piezas","Incluye pizarra reutilizable"], con:["Algunas actividades son para más mayores"]},
+  {n:"Busy book de animales de la granja, en español", store:"Amazon", url:AMZ("B0DZZHSX4L"), price:20.89,
+   pro:["20 actividades, todo en español","Fieltro grueso y velcro reforzado","Compacto para viajar"], con:["Pocas opiniones (48)"]},
+  {n:"Libro interactivo de fieltro, 10 páginas", store:"Amazon", url:AMZ("B0FLPQWJPM"), price:19.99,
+   pro:["Ligero y compacto para el viaje","Bordes cosidos suaves"], con:["Sin marca conocida"]}
  ]},
  {id:"apilables", name:"Bloques apilables sensoriales", dest:"rm", why:"Para apilar, encajar y morder: muy de su edad.", opts:[
   {n:"LEADSTAR bloques apilables amarillos (los de tu lista)", store:"Amazon", url:AMZ("B0C3LMVL3N"), price:12.99,
    pro:["Desde 6 meses","Blandos, sirven de mordedor"], con:["Juguete sencillo"], v:"Barato y acertado."},
   {n:"LEADSTAR en azul", store:"Amazon", url:"https://www.amazon.es/s?k=LEADSTAR+bloques+apilables+azul", price:11.99,
-   pro:["El mismo, 1 € más barato"], con:["Solo cambia el color"]}
+   pro:["El mismo, 1 € más barato"], con:["Solo cambia el color"]},
+  {n:"mushie vasos apilables, 8 tazas", store:"Amazon", url:AMZ("B08LT6NVXK"), price:14.99,
+   pro:["Desde 6 meses","Muy valorado: más de 13.000 opiniones","Sirven también en el baño o la playa"], con:["Son vasos, no bloques blandos"]},
+  {n:"Moonkie cubos apilables de silicona, 7 piezas", store:"Amazon", url:AMZ("B09PHJK3GR"), price:17.99,
+   pro:["Silicona apta para alimentos: sirven de mordedor","Texturas en relieve","Más de 3.600 opiniones"], con:["Algo más caros"]}
  ]},
- {id:"juguete", name:"Juguete de 12–18 meses", dest:"rm", why:"Para cuando empiece a dar sus primeros pasos.", opts:[
+ {id:"juguete", name:"Juguete de 12–18 meses", dest:"rm", why:"Para jugar entre los 12 y los 18 meses: hay juguetes de distintos tipos para elegir.", opts:[
   {n:"VTech Andandín 2 en 1 (andador y correpasillos)", store:"PcComponentes", url:"https://www.pccomponentes.com/buscar/?query=vtech%20andandin", price:60.49,
    pro:["Andador para los primeros pasos y después correpasillos","Panel de actividades con sonidos","En Amazon suele estar en torno a 50 €"], con:["Voluminoso: si vais en coche cabe; en avión, mejor en Madrid"], v:"Recomendado: es el que más va a usar entre los 12 y los 18 meses."},
   {n:"Chicco Billy Walk&Ride 2 en 1", store:"Amazon", url:"https://www.amazon.es/s?k=Chicco+Billy+Walk+Ride", price:49.99,
    pro:["Ruedas grandes y estables","De 1 a 3 años"], con:["Sin panel de actividades"]},
   {n:"LEGO DUPLO Caja de Ladrillos de Lujo", store:"Amazon", url:"https://www.amazon.es/s?k=LEGO+DUPLO+10914", price:44.25,
-   pro:["85 piezas con caja","Le dura años","Visto a 44,25 € en LDLC"], con:["LEGO lo recomienda desde 18 meses: guardadlo para más adelante"]}
+   pro:["85 piezas con caja","Le dura años","Visto a 44,25 € en LDLC"], con:["LEGO lo recomienda desde 18 meses: guardadlo para más adelante"]},
+  {n:"LUDI cubo de manipulación con 12 bolas (meter y sacar)", store:"Amazon", url:AMZ("B09WRG5PFD"), price:13.95,
+   pro:["Desde 10 meses","Bolas blandas para aplastar","Se limpia con un paño"], con:["Juguete sencillo"]},
+  {n:"Melissa & Doug cubo de madera con 12 formas (encajable)", store:"Amazon", url:AMZ("B00005RF5G"), price:14.99,
+   pro:["Madera maciza","Más de 26.000 opiniones"], con:["La marca lo indica desde 2 años: le durará"]},
+  {n:"Hape Picafuerte, xilófono y martillo de madera", store:"Amazon", url:AMZ("B00712O2D6"), price:18.50,
+   pro:["Golpea las bolas que caen y suena el xilófono","Pintura al agua, no tóxica","Más de 17.000 opiniones"], con:["Hace ruido"]},
+  {n:"Goula gusanito de arrastre de madera", store:"Amazon", url:AMZ("B01BMOX8N8"), price:18.00,
+   pro:["Desde 12 meses: anima a caminar tirando de la cuerda","Ruedas con aros de goma"], con:["Necesita que ya camine"]},
+  {n:"Infantino pelotas con texturas", store:"Amazon", url:AMZ("B01EWU4BIU"), price:15.65,
+   pro:["Desde 6 meses, sin BPA","Fáciles de agarrar; sirven en la dentición"], con:["No son para el baño"]},
+  {n:"Clementoni tambor con luces y sonidos", store:"Amazon", url:AMZ("B08QZQL8YS"), price:22.49,
+   pro:["Desde 10 meses","Luces y distintos sonidos de percusión"], con:["Usa pilas","Hace ruido"]}
  ]}
 ];
 
@@ -610,8 +664,11 @@ const MINE = new Set(store.get("carta2-mias", []));   // sorpresas que ha marcad
 let myName = store.get("carta2-nombre", "");
 let filter = "all", openId = null, formFor = null;   // filter: "all" | "free" | "taken"
 // Option photos saved in fotos/<gift id>-<option index>.jpg (options without one show the gift drawing)
-const PHOTOS = new Set(["arco-0","saco-0","trona-0","trona-1","sacosilla-0","sacosilla-1","sacosilla-2","bano-0","bano-1",
- "neceser-0","neceser-1","sofa-0","estanteria-0","estanteria-1","busy-0","apilables-0","apilables-1","juguete-0","juguete-1","juguete-2"]);
+const PHOTOS = new Set(["arco-0","arco-1","arco-2","arco-3","saco-0","saco-1","saco-2","saco-3","trona-0","trona-1","trona-2","trona-3",
+ "sacosilla-0","sacosilla-1","sacosilla-2","bano-0","bano-1","bano-2","bano-3","neceser-0","neceser-1","neceser-2","neceser-3",
+ "sofa-0","sofa-1","sofa-2","estanteria-0","estanteria-1","estanteria-2","estanteria-3","busy-0","busy-1","busy-2","busy-3",
+ "apilables-0","apilables-1","apilables-2","apilables-3","juguete-0","juguete-1","juguete-2","juguete-3","juguete-4","juguete-5",
+ "juguete-6","juguete-7","juguete-8"]);
 const FILTERS = [{k:"all", t:"Todos"}, {k:"free", t:"Libres"}, {k:"taken", t:"Reservados"}];
 const passes = s => filter === "all" || (filter === "free" ? !taken(s) : taken(s));
 const list = () => ITEMS.concat(EXTRAS.map(x => ({id:x.id, name:x.name, dest:x.dest, extra:true,
