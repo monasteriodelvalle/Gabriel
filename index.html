@@ -37,6 +37,107 @@ button{cursor:pointer}
 <body>
 
 <style>
+/* Envelope intro: white envelope with red candy-stripe border. Tap: it flips, the flap opens,
+   the letter slides out and the page appears. Shown on every visit; "Ir a la carta" skips it. */
+html.con-sobre,html.con-sobre body{overflow:hidden}
+.sobre{--rayas:repeating-linear-gradient(-45deg,var(--red2) 0 12px,#fff 12px 22px);position:fixed;inset:0;z-index:1000;display:grid;place-items:center;align-content:center;gap:26px;padding:24px;
+ background:radial-gradient(120% 75% at 50% 45%,#22437f 0,#0b1838 72%);transition:opacity .6s ease;overflow:hidden}
+.sobre.fuera{opacity:0;pointer-events:none}
+.sobre-nieve{position:absolute;inset:0;pointer-events:none}
+.sobre-nieve i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:drop linear infinite}
+.env{position:relative;z-index:1;width:min(88vw,440px);aspect-ratio:1.6;padding:0;border:0;background:none;perspective:1400px;container-type:inline-size;animation:flota 3.4s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-8px) rotate(-.6deg)}}
+.sobre.girar .env{animation:none}
+.env-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.1,.2,1)}
+.sobre.girar .env-inner{transform:rotateY(180deg)}
+.env-front,.env-back{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-back{transform:rotateY(180deg)}
+/* Front: address, stamp and postmark */
+.env-front{border-radius:1.6cqw;background:var(--rayas);box-shadow:0 18px 40px #0009;overflow:hidden;text-align:left;color:var(--ink)}
+.env-front::before{content:"";position:absolute;inset:3.4cqw;background:#fffdf8;border-radius:.6cqw}
+.env-front>*{position:absolute}
+.e-label{top:8cqw;left:8cqw;font:600 2.6cqw/1 Fredoka,sans-serif;letter-spacing:.25em;color:var(--red)}
+.e-from{top:12.5cqw;left:8cqw;font:700 5.6cqw/1 Caveat,cursive;color:var(--mute)}
+.e-to{left:24cqw;right:9cqw;bottom:9cqw;font:700 6.6cqw/1.12 Caveat,cursive}
+.e-to small{display:block;font:500 2.6cqw/1 Fredoka,sans-serif;color:var(--mute);margin-bottom:1.2cqw}
+.e-to span{display:block;border-bottom:.3cqw solid var(--line);padding:0 0 .4cqw 1cqw}
+.e-stamp{top:7.5cqw;right:7.5cqw;width:15cqw;padding:1.1cqw;background:#fff;box-shadow:0 .3cqw 1cqw #0003;transform:rotate(3deg)}
+.e-stamp svg,.e-mark svg{display:block;width:100%;height:auto}
+.e-stamp{z-index:1}
+.e-mark{z-index:2;top:6cqw;left:48cqw;width:30cqw;transform:rotate(-12deg);opacity:.6;pointer-events:none}
+/* Back: open pocket, letter, flap and wax seal */
+.bk,.pocket,.flap,.letter,.seal{position:absolute;display:block}
+.bk{inset:0;z-index:1;border-radius:1.6cqw;background:var(--rayas);box-shadow:0 18px 40px #0009}
+.bk::before{content:"";position:absolute;inset:3.4cqw;background:#e6dbc5;border-radius:.6cqw}
+.letter{z-index:2;left:7%;right:7%;top:7%;height:86%;border-radius:1cqw;padding:5cqw 6cqw;text-align:left;
+ background:repeating-linear-gradient(180deg,#0000 0 7.6cqw,#e6d7bd 7.6cqw 7.9cqw) 0 9cqw/100% no-repeat,var(--paper);
+ box-shadow:0 1cqw 3cqw #0003;font:700 5.4cqw/1.4 Caveat,cursive;color:var(--ink);transition:transform .9s cubic-bezier(.3,.2,.2,1)}
+.letter b{display:block;text-align:right;margin-top:21cqw;color:var(--red)}
+.pocket{z-index:3;inset:0;border-radius:1.6cqw;background:var(--rayas);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.pocket::before{content:"";position:absolute;inset:0 3.4cqw 3.4cqw;background:#fffdf8;border-radius:0 0 .6cqw .6cqw}
+.flap{z-index:4;left:0;right:0;top:0;height:60%;transform-origin:top;background:var(--rayas);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:1.6cqw 1.6cqw 0 0;
+ transition:transform .65s ease-in-out,z-index 0s .32s}
+.flap::before{content:"";position:absolute;inset:0;background:#f6efdf;clip-path:polygon(6% 0,94% 0,50% 86%)}
+.seal{z-index:5;left:50%;top:60%;width:15cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:47% 53% 50% 50%/52% 48% 52% 48%;
+ background:radial-gradient(circle at 35% 30%,#ec5a48,#b3261e 55%,#7d0f14);box-shadow:0 .6cqw 1.4cqw #0006,inset 0 0 0 1.4cqw #0000001a;
+ display:grid;place-items:center;font:700 8.5cqw/1 'Mountains of Christmas',Caveat,cursive;color:var(--gold);text-shadow:0 .3cqw 0 #0005;transition:transform .35s,opacity .35s}
+.sobre.abrir .seal{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
+.sobre.abrir .flap{transform:rotateX(180deg);z-index:0}
+.sobre.sacar .letter{transform:translateY(-58%)}
+.sobre-hint{position:relative;z-index:1;margin:0;color:#e3eaf7;font-size:17px;text-align:center;animation:latido 1.8s ease-in-out infinite}
+@keyframes latido{50%{opacity:.45}}
+.sobre.girar .sobre-hint{visibility:hidden}
+.sobre-skip{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));right:16px;background:#ffffff1f;border:1.5px solid #ffffff73;border-radius:99px;color:#fff;font-size:15px;font-weight:500;padding:8px 18px}
+.sobre-skip::after{content:" →"}
+</style>
+<div class="sobre" id="sobre" role="dialog" aria-modal="true" aria-label="La carta de Gabriel, dentro de su sobre">
+ <div class="sobre-nieve" id="sobreNieve" aria-hidden="true"></div>
+ <button class="sobre-skip" type="button" id="sobreSkip">Ir a la carta</button>
+ <button class="env" type="button" id="sobreBtn" aria-label="Abrir el sobre">
+  <span class="env-inner">
+   <span class="env-front">
+    <span class="e-label">CORREO DE NAVIDAD</span>
+    <span class="e-from">De: Gabriel</span>
+    <span class="e-stamp" aria-hidden="true"><svg viewBox="0 0 60 72"><rect width="60" height="72" fill="#16305f"/><g fill="#fff" opacity=".8"><circle cx="9" cy="12" r="1.2"/><circle cx="50" cy="18" r="1.2"/><circle cx="14" cy="34" r="1"/><circle cx="47" cy="40" r="1"/><circle cx="30" cy="8" r=".9"/></g><path d="M30 14 L44 36 H37 L48 52 H12 L23 36 H16 Z" fill="#1d7a45"/><rect x="27" y="52" width="6" height="6" fill="#7a4a24"/><path d="M30 8.5l1.6 3.3 3.6.4-2.7 2.4.8 3.5-3.3-1.8-3.3 1.8.8-3.5-2.7-2.4 3.6-.4z" fill="#f4c542"/><g fill="#d8392b"><circle cx="24" cy="40" r="1.6"/><circle cx="36" cy="45" r="1.6"/><circle cx="29" cy="30" r="1.4"/></g><text x="30" y="68" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="6.5" font-weight="600" fill="#fff">POLO NORTE</text></svg></span>
+    <span class="e-mark" aria-hidden="true"><svg viewBox="0 0 120 60" fill="none" stroke="#3b2a5a" stroke-width="1.6"><path d="M2 20q6-5 12 0t12 0 12 0 12 0 12 0M2 30q6-5 12 0t12 0 12 0 12 0 12 0M2 40q6-5 12 0t12 0 12 0 12 0 12 0"/><circle cx="90" cy="30" r="24"/><circle cx="90" cy="30" r="18"/><text x="90" y="28" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="8" font-weight="600" fill="#3b2a5a" stroke="none">NAVIDAD</text><text id="sobreAnio" x="90" y="38" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="8" font-weight="600" fill="#3b2a5a" stroke="none">2026</text></svg></span>
+    <span class="e-to"><small>Para:</small><span>Papá Noel y los</span><span>Reyes Magos</span><span>Polo Norte</span></span>
+   </span>
+   <span class="env-back" aria-hidden="true">
+    <span class="bk"></span>
+    <span class="letter">Querido Papá Noel y queridos Reyes Magos:<b>Gabriel</b></span>
+    <span class="pocket"></span>
+    <span class="flap"></span>
+    <span class="seal">G</span>
+   </span>
+  </span>
+ </button>
+ <p class="sobre-hint">Toca el sobre para abrirlo</p>
+</div>
+<script>
+(() => {
+ const ov = document.getElementById("sobre"), root = document.documentElement;
+ root.classList.add("con-sobre");
+ const now = new Date(); document.getElementById("sobreAnio").textContent = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if (!reduce) { const sn = document.getElementById("sobreNieve");
+  for (let k = 0; k < 26; k++) { const f = document.createElement("i"), sz = 2 + Math.random()*4;
+   f.style.cssText = `left:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${.4 + Math.random()*.5};animation-duration:${8 + Math.random()*9}s;animation-delay:${-Math.random()*15}s`;
+   f.style.setProperty("--dx", (Math.random()*70 - 35) + "px"); f.style.setProperty("--rot", "0deg"); sn.appendChild(f); } }
+ const others = () => [...document.body.children].filter(el => el !== ov && !/^(SCRIPT|STYLE)$/.test(el.tagName));
+ document.addEventListener("DOMContentLoaded", () => { if (ov.isConnected) others().forEach(el => el.inert = true); });
+ let busy = false;
+ function finish(){ ov.remove(); root.classList.remove("con-sobre"); others().forEach(el => el.inert = false); window.scrollTo(0, 0); }
+ const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+ async function open(){ if (busy) return; busy = true;
+  ov.classList.add("girar"); await wait(820); ov.classList.add("abrir"); await wait(650);
+  ov.classList.add("sacar"); await wait(1000); ov.classList.add("fuera"); await wait(600); finish(); }
+ async function skip(){ if (busy) return; busy = true; ov.classList.add("fuera"); await wait(500); finish(); }
+ document.getElementById("sobreBtn").addEventListener("click", open);
+ document.getElementById("sobreSkip").addEventListener("click", skip);
+})();
+</script>
+
+<style>
 .hero{position:relative;color:#fff;overflow:hidden}
 .lights{display:block;width:100%;height:40px}
 .bulb{animation:blink 1.6s infinite alternate}
