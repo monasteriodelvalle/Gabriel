@@ -89,6 +89,8 @@ html.con-sobre,html.con-sobre body{overflow:hidden}
 .sobre.girar .sobre-hint{visibility:hidden}
 .sobre-skip{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));right:16px;background:#ffffff1f;border:1.5px solid #ffffff73;border-radius:99px;color:#fff;font-size:15px;font-weight:500;padding:8px 18px}
 .sobre-skip::after{content:" →"}
+.musica{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:#b3261e;color:#fff;font-size:20px;line-height:1;box-shadow:0 4px 12px #0004}
+.musica[aria-pressed="false"]{background:#7d6f66}
 </style>
 <div class="sobre" id="sobre" role="dialog" aria-modal="true" aria-label="La carta de Gabriel, dentro de su sobre">
  <div class="sobre-nieve" id="sobreNieve" aria-hidden="true"></div>
@@ -126,11 +128,22 @@ html.con-sobre,html.con-sobre body{overflow:hidden}
  const others = () => [...document.body.children].filter(el => el !== ov && !/^(SCRIPT|STYLE)$/.test(el.tagName));
  document.addEventListener("DOMContentLoaded", () => { if (ov.isConnected) others().forEach(el => el.inert = true); });
  let busy = false;
- function finish(){ ov.remove(); root.classList.remove("con-sobre"); others().forEach(el => el.inert = false); window.scrollTo(0, 0); }
+ // Song: starts on the tap that opens the envelope (browsers only allow sound after a tap)
+ const song = new Audio("cancion.m4a"); song.preload = "auto";
+ function playSong(){ song.play().catch(() => {}); }
+ function songButton(){
+  if (song.paused) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "musica"; b.textContent = "♪";
+  const sync = () => { b.setAttribute("aria-pressed", String(!song.paused)); b.setAttribute("aria-label", song.paused ? "Poner la música" : "Quitar la música"); };
+  b.addEventListener("click", () => { song.paused ? song.play().catch(() => {}) : song.pause(); });
+  song.addEventListener("play", sync); song.addEventListener("pause", sync); song.addEventListener("ended", () => b.remove());
+  sync(); document.body.appendChild(b); }
+ function finish(){ ov.remove(); root.classList.remove("con-sobre"); others().forEach(el => el.inert = false); window.scrollTo(0, 0); songButton(); }
  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
  async function open(){ if (busy) return; busy = true;
-  ov.classList.add("girar"); await wait(820); ov.classList.add("abrir"); await wait(650);
-  ov.classList.add("sacar"); await wait(1000); ov.classList.add("fuera"); await wait(600); finish(); }
+  playSong();
+  ov.classList.add("girar"); await wait(900); ov.classList.add("abrir"); await wait(800);
+  ov.classList.add("sacar"); await wait(3400); ov.classList.add("fuera"); await wait(700); finish(); }
  async function skip(){ if (busy) return; busy = true; ov.classList.add("fuera"); await wait(500); finish(); }
  document.getElementById("sobreBtn").addEventListener("click", open);
  document.getElementById("sobreSkip").addEventListener("click", skip);
@@ -371,7 +384,6 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
      <label class="w2">Enlace (opcional)<input name="aUrl" type="url" inputmode="url" placeholder="https://…"></label>
      <label>Tienda<input name="aStore" maxlength="30" placeholder="Amazon…"></label>
      <label>Precio<input name="aPrice" inputmode="decimal" placeholder="€"></label>
-     <label class="w2">Lo trae<select name="aDest" id="aDest"></select></label>
     </div>
     <button class="btn" type="submit">Añadir a la carta</button>
     <p class="amsg" id="aMsg" role="status"></p>
@@ -511,8 +523,8 @@ const ITEMS = [
   {n:"Mosebears con perneras y mangas desmontables (el de tu lista)", store:"Amazon", url:AMZ("B07X8WNYKH"), price:null,
    pro:["El que teníais elegido","Mangas desmontables: Madrid con mangas, Algeciras sin ellas","Algodón, con cremallera doble para cambiar el pañal"],
    con:["Precio según la talla"], warn:"Ojo: el enlace abre la talla de 3–4 años. Elegid la de su altura (75–85 cm)."},
-  {n:"Mosebears 2,5 TOG con piernas, 6–18 meses", store:"Amazon", url:AMZ("B0CN8Y7ZSX"), price:22.99,
-   pro:["Misma marca, en talla de 6–18 meses","2,5 TOG: abrigo de invierno","Muy bien valorado (más de 1.900 opiniones)"], con:["Sin mangas desmontables"]},
+  {n:"molis&co. pijama manta 2,5 TOG con mangas desmontables y calcetines", store:"Amazon", url:AMZ("B0BJ2WN2F4"), price:44.95,
+   pro:["Perneras con calcetines antideslizantes y mangas desmontables","2,5 TOG: para habitaciones de 16 a 21 °C","Algodón 100 %, certificado Oeko-Tex","Muy bien valorado: 4,8 de 5 (más de 2.700 opiniones)"], con:["El más caro de los cuatro"], warn:"El enlace abre la talla de 1 año: comprobad que corresponde a su altura."},
   {n:"Unnivoll 2,5 TOG con pies y mangas desmontables", store:"Amazon", url:AMZ("B0D8B8CXQP"), price:27.99,
    pro:["Algodón, 2,5 TOG","Mangas desmontables","Cremallera de doble sentido para el pañal"], con:["Precio según la talla"], warn:"El enlace abre la talla de 70 cm: elegid la de su altura (75–85 cm)."},
   {n:"Chilsuessy con pies y manga larga desmontable", store:"Amazon", url:AMZ("B0FR9JGD4L"), price:32.39,
@@ -533,8 +545,10 @@ const ITEMS = [
    pro:["Universal: silla de paseo y silla de coche grupo 0","3 puntos de regulación de largo","Se abre de 4 maneras"], con:["Precio por confirmar"], v:"Recomendado porque el Dart está agotado: misma marca y también universal."},
   {n:"Jané Dart (el de tu lista)", store:"Jané", url:"https://janeworld.com/products/saco-dart", price:74.95,
    pro:["Exterior repelente al agua, forro polar","Cremalleras bidireccionales"], con:["Agotado en todos los colores en la web de Jané","Sin opiniones"], warn:"Agotado ahora mismo."},
-  {n:"Bugaboo invierno alto rendimiento", store:"Bugaboo", url:"https://www.bugaboo.com/es-es/search?q=saco%20invierno", price:119.97,
-   pro:["Relleno de plumón extraíble","Repelente al agua, lavable a máquina"], con:["Outlet con colores agotados","Mucho abrigo para Algeciras"]}
+  {n:"MIWMIW BABY saco polar universal", store:"Carrefour", url:"https://www.carrefour.es/saco-polar-de-silla-de-paseo-universal-saco-carrito-de-bebe-invierno-desmontable-impermeable-y-transpirable/8445691902905/p", price:49.99,
+   pro:["Universal, impermeable y transpirable","Interior de coralina, suave y calentito","Desmontable; envío gratis"], con:["Lo vende otra tienda a través de Carrefour","Sin opiniones"]},
+  {n:"Walking Mum Besties 3,5 TOG, color musgo", store:"Walking Mum", url:"https://walkingmum.com/producto/saco-silla-invierno-tog-35-besties-musgo/", price:99.50,
+   pro:["3,5 TOG: mucho abrigo para el invierno","Exterior impermeable y parte trasera antisudor","Se adapta a la mayoría de sillas; lavable a 30 °C"], con:["El más caro de los cuatro","Mucho abrigo para Algeciras"]}
  ]},
  {id:"bano", name:"Asiento de baño con indicador de temperatura", dest:"al", why:"Para bañarle sentado ahora que ya se sostiene solo, con indicador de la temperatura del agua.", opts:[
   {n:"MS BabyWorld asiento antideslizante con temperatura, 6–24 meses (el de tu lista)", store:"Amazon", url:AMZ("B0G159MRXV"), price:null,
@@ -556,7 +570,7 @@ const ITEMS = [
   {n:"Suavinex neceser canastilla de tela", store:"Amazon", url:AMZ("B0H94GVHVG"), price:23.85,
    pro:["Gel-champú 100 ml, loción hidratante 100 ml","Crema del pañal 30 ml y colonia 50 ml"], con:["Pensado como canastilla de recién nacido"]}
  ]},
- {id:"sofa", name:"Sofá infantil convertible", dest:"pn", why:"He supuesto que tu enlace de MAMIZO es un sofá infantil que se convierte en cama o tumbona: compruébalo. Es voluminoso, mejor en Madrid.", opts:[
+ {id:"sofa", name:"Sofá infantil convertible", dest:"pn", why:"Un sofá infantil que se convierte en cama o tumbona. Es voluminoso, mejor en Madrid.", opts:[
   {n:"El de tu lista (MAMIZO)", store:"Amazon", url:AMZ("B0HPDY2YQ5"), price:null,
    pro:["Funda extraíble y lavable (según el título)"], con:["No he podido abrir la ficha","MAMIZO tiene pocas opiniones en general"], v:"Antes de comprarlo, mira la edad mínima: muchos son a partir de 1 año."},
   {n:"MISIOO Cubie, sillón plegable de pana", store:"Amazon", url:AMZ("B0GWQBTHM5"), price:55.99,
@@ -665,7 +679,7 @@ let myName = store.get("carta2-nombre", "");
 let filter = "all", openId = null, formFor = null;   // filter: "all" | "free" | "taken"
 // Option photos saved in fotos/<gift id>-<option index>.jpg (options without one show the gift drawing)
 const PHOTOS = new Set(["arco-0","arco-1","arco-2","arco-3","saco-0","saco-1","saco-2","saco-3","trona-0","trona-1","trona-2","trona-3",
- "sacosilla-0","sacosilla-1","sacosilla-2","bano-0","bano-1","bano-2","bano-3","neceser-0","neceser-1","neceser-2","neceser-3",
+ "sacosilla-0","sacosilla-1","sacosilla-2","sacosilla-3","bano-0","bano-1","bano-2","bano-3","neceser-0","neceser-1","neceser-2","neceser-3",
  "sofa-0","sofa-1","sofa-2","estanteria-0","estanteria-1","estanteria-2","estanteria-3","busy-0","busy-1","busy-2","busy-3",
  "apilables-0","apilables-1","apilables-2","apilables-3","juguete-0","juguete-1","juguete-2","juguete-3","juguete-4","juguete-5",
  "juguete-6","juguete-7","juguete-8"]);
@@ -719,8 +733,6 @@ function detHTML(it, s){
   <div class="ctl">
    <label>Estado<select data-f="st">${STATUS.map(x => `<option${x === s.st ? " selected" : ""}>${x}</option>`).join("")}</select></label>
    <label>Quién lo regala<input data-f="por" maxlength="40" value="${h ? "Es sorpresa" : esc(s.por)}" ${h ? "disabled" : ""} placeholder="Nombre"></label>
-   <label>Lo trae<select data-f="dest">${SECTIONS.map(x => `<option value="${x.k}"${x.k === s.dest ? " selected" : ""}>${x.t}</option>`).join("")}</select></label>
-   <label>Precio pagado<input data-f="pago" inputmode="decimal" placeholder="€" value="${s.pago == null ? "" : String(s.pago).replace(".", ",")}"></label>
    <label class="sorp w2"><input type="checkbox" data-f="sorpresa"${s.sorpresa ? " checked" : ""}> Es sorpresa: que no se vea quién lo regala</label>
    ${h ? "" : `<label class="w2">Notas<textarea data-f="nota" maxlength="300" placeholder="Talla, color, tienda…">${esc(s.nota)}</textarea></label>`}
   </div>
@@ -748,9 +760,8 @@ function render(){
  SECTIONS.forEach(sec => {
   const items = L.filter(it => st(it).dest === sec.k);
   const vis = items.filter(it => passes(st(it)));
-  if (filter !== "all" && !vis.length) return;   // with a filter on, skip sections left empty
-  html += `<section class="sec" id="sec-${sec.k}"><div class="sh">${sec.ico}<div><h2>${sec.t}</h2><p>${sec.sub} · ${items.filter(it => !taken(st(it))).length} por reservar</p></div></div>
-   ${vis.map(cardHTML).join("") || `<p class="empty">Nada en esta sección.</p>`}</section>`;
+  if (!vis.length) return;   // skip groups left empty
+  html += `<section class="sec" id="sec-${sec.k}">${vis.map(cardHTML).join("")}</section>`;
  });
  if (!html) html = `<p class="empty">${filter === "free" ? "¡Ya está todo reservado!" : "Todavía no hay nada reservado."}</p>`;
  const ae = document.activeElement, keep = ae && ae.dataset && ae.dataset.f && ae.closest(".g") ? [ae.closest(".g").dataset.id, ae.dataset.f, ae.selectionStart] : null;
@@ -839,7 +850,6 @@ function removeExtra(id){ const x = EXTRAS.find(e => e.id === id); EXTRAS = EXTR
  if (x) Sync.push("extra", id, {...x, borrado:true, t:Date.now()}, 0); }
 
 // Añadir un regalo nuevo
-document.getElementById("aDest").innerHTML = SECTIONS.map(x => `<option value="${x.k}">${x.t}</option>`).join("");
 document.getElementById("addForm").addEventListener("submit", e => {
  e.preventDefault();
  const f = e.target, out = document.getElementById("aMsg"), name = f.aName.value.trim().slice(0,60);
@@ -848,7 +858,7 @@ document.getElementById("addForm").addEventListener("submit", e => {
  if (raw && !url) { out.textContent = "El enlace tiene que empezar por https://"; return; }
  const x = {id:"x" + Date.now().toString(36) + Math.random().toString(36).slice(2,5), name, url,
   store: (f.aStore.value.trim() || (url ? new URL(url).hostname.replace(/^www\./, "") : "")).slice(0,30),
-  price: num(f.aPrice.value), dest: SECTIONS.some(s => s.k === f.aDest.value) ? f.aDest.value : "pn", por: myName, t: Date.now()};
+  price: num(f.aPrice.value), dest: "pn", por: myName, t: Date.now()};
  EXTRAS.push(x); saveLocal(); f.reset(); out.textContent = `Añadido: ${name}.`; render();
  document.getElementById("g-" + x.id).scrollIntoView({behavior:"smooth", block:"center"});
  Sync.push("extra", x.id, x, 0);
@@ -894,10 +904,9 @@ function boom(el){
 document.getElementById("copy").addEventListener("click", async () => {
  const T = ["Carta de Gabriel a Papá Noel y a los Reyes Magos", ""];
  SECTIONS.forEach(sec => { const items = list().filter(it => st(it).dest === sec.k); if (!items.length) return;
-  T.push(sec.t.toUpperCase());
   items.forEach(it => { const s = st(it), o = it.opts[s.sel] || it.opts[0];
-   T.push(`- ${it.name}: ${eur(priceOf(it, s))}. ${s.st === "Pendiente" ? "Sin reservar" : s.st + (s.por && !s.sorpresa ? " por " + s.por : "")}`); });
-  T.push(""); });
+   T.push(`- ${it.name}: ${eur(priceOf(it, s))}. ${s.st === "Pendiente" ? "Sin reservar" : s.st + (s.por && !s.sorpresa ? " por " + s.por : "")}`); }); });
+ T.push("");
  if (/^https:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href)) T.push("Reserva lo que vayas a regalar aquí: " + location.href);
  try { await navigator.clipboard.writeText(T.join("\n")); document.getElementById("msg").textContent = "Copiada. Pégala en WhatsApp."; }
  catch (e) { document.getElementById("msg").textContent = "Este navegador no deja copiar automáticamente."; }
