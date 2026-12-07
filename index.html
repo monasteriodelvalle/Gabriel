@@ -404,12 +404,17 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;padding:10px 12px 0;border:0;background:none;text-align:left}
 .ico{width:44px;height:44px;border-radius:12px;background:var(--paper2);color:var(--red);display:grid;place-items:center;grid-row:span 2}
 .ico svg{width:30px;height:30px}
-.taken .ico{background:var(--greenbg);color:var(--green)}
+.taken > .row .ico{background:var(--greenbg);color:var(--green)}
 .nm{font-weight:600;font-size:15.5px;line-height:1.2}
 .op{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr{font-weight:700;color:var(--ink);white-space:nowrap;font-size:15px;grid-row:span 2;display:flex;align-items:center;gap:4px}
 .pr .chev{width:18px;height:18px;color:var(--mute);transition:transform .2s}
-.g.open .chev{transform:rotate(180deg)}
+.g.open > .row .chev{transform:rotate(180deg)}
+.grp > .det{padding:10px}
+.subs .g{margin-top:8px}
+.subs .g:first-child{margin-top:10px}
+.grp > .row .op{white-space:normal}
+.ico img{width:100%;height:100%;object-fit:contain;border-radius:12px;background:#fff}
 .pr.tbd{color:var(--mute);font-weight:500;font-size:13px}
 .act{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;padding:6px 12px 10px 66px}
 .act .btn{min-height:36px;padding:0 16px;font-size:14px}
@@ -519,7 +524,7 @@ const ITEMS = [
   {n:"LEADZM arco 5 en 1 con cojín y mesa sensorial", store:"Amazon", url:AMZ("B0FH1QFF7J"), price:74.99,
    pro:["Cojín de algodón: se convierte en mecedora","Incluye mesa sensorial con bandeja plegable y pizarra"], con:["El más caro de los cuatro","Pocas opiniones (17)"]}
  ]},
- {id:"saco", name:"Saco de dormir con perneras", dest:"pn", why:"Para el invierno en Madrid. Con mangas que se quitan también os vale en Algeciras, que es más templado.", opts:[
+ {id:"saco", multi:true, name:"Saco de dormir con perneras", dest:"pn", why:"Para el invierno en Madrid. Con mangas que se quitan también os vale en Algeciras, que es más templado.", opts:[
   {n:"Mosebears con perneras y mangas desmontables (el de tu lista)", store:"Amazon", url:AMZ("B07X8WNYKH"), price:null,
    pro:["El que teníais elegido","Mangas desmontables: Madrid con mangas, Algeciras sin ellas","Algodón, con cremallera doble para cambiar el pañal"],
    con:["Precio según la talla"], warn:"Ojo: el enlace abre la talla de 3–4 años. Elegid la de su altura (75–85 cm)."},
@@ -588,7 +593,7 @@ const ITEMS = [
   {n:"Librería Montessori de madera, doble cara", store:"Amazon", url:AMZ("B0FV2YYBW6"), price:32.99,
    pro:["Madera maciza de pino y tela oxford","Doble cara, 4 niveles","Patas antideslizantes"], con:["Más pequeña: 43 × 34 × 34 cm"]}
  ]},
- {id:"busy", name:"Libro de actividades (busy book)", dest:"rm", why:"Pequeño y ligero: perfecto para el viaje de vuelta del día 8.", opts:[
+ {id:"busy", multi:true, name:"Libro de actividades (busy book)", dest:"rm", why:"Pequeño y ligero: perfecto para el viaje de vuelta del día 8.", opts:[
   {n:"hahaland busy book (el de tu lista)", store:"Amazon", url:AMZ("B0H2H42MGN"), price:null,
    pro:["Muy bien valorado para viajes y restaurantes","Tela, sin pilas"], con:["Desde 12 meses","Las piezas de velcro se pierden: supervisa"], v:"Buen regalo de Reyes: le durará hasta los 2–3 años."},
   {n:"Busy Board Monster 20 en 1 con doble sujeción", store:"Amazon", url:AMZ("B0DPQN3LKM"), price:26.99,
@@ -608,7 +613,7 @@ const ITEMS = [
   {n:"Moonkie cubos apilables de silicona, 7 piezas", store:"Amazon", url:AMZ("B09PHJK3GR"), price:17.99,
    pro:["Silicona apta para alimentos: sirven de mordedor","Texturas en relieve","Más de 3.600 opiniones"], con:["Algo más caros"]}
  ]},
- {id:"juguete", name:"Juguete de 12–18 meses", dest:"rm", why:"Para jugar entre los 12 y los 18 meses: hay juguetes de distintos tipos para elegir.", opts:[
+ {id:"juguete", multi:true, name:"Juguete de 12–18 meses", dest:"rm", why:"Para jugar entre los 12 y los 18 meses: hay juguetes de distintos tipos para elegir.", opts:[
   {n:"VTech Andandín 2 en 1 (andador y correpasillos)", store:"PcComponentes", url:"https://www.pccomponentes.com/buscar/?query=vtech%20andandin", price:60.49,
    pro:["Andador para los primeros pasos y después correpasillos","Panel de actividades con sonidos","En Amazon suele estar en torno a 50 €"], con:["Voluminoso: si vais en coche cabe; en avión, mejor en Madrid"], v:"Recomendado: es el que más va a usar entre los 12 y los 18 meses."},
   {n:"Chicco Billy Walk&Ride 2 en 1", store:"Amazon", url:"https://www.amazon.es/s?k=Chicco+Billy+Walk+Ride", price:49.99,
@@ -627,6 +632,22 @@ const ITEMS = [
    pro:["Desde 6 meses, sin BPA","Fáciles de agarrar; sirven en la dentición"], con:["No son para el baño"]},
   {n:"Clementoni tambor con luces y sonidos", store:"Amazon", url:AMZ("B08QZQL8YS"), price:22.49,
    pro:["Desde 10 meses","Luces y distintos sonidos de percusión"], con:["Usa pilas","Hace ruido"]}
+ ]},
+ {id:"cuentos", multi:true, name:"Cuentos para su edad", dest:"rm", why:"Cuentos de cartón resistente para a partir de 1 año: con solapas, texturas, sonidos o mecanismos para que los toque él.", opts:[
+  {n:"El pollo Pepe (libro con pop-ups)", store:"Amazon", url:AMZ("8434856816"), price:12.30,
+   pro:["Un clásico, para niños a partir de 1 año","Pop-ups que le harán reír","Muy bien valorado: 4,8 de 5 (casi 2.000 opiniones)"], con:["Tapa dura y pop-ups de papel: mejor leerlo con él"]},
+  {n:"¿Dónde está el señor León? (solapas de tela y espejo)", store:"Amazon", url:AMZ("8408177621"), price:9.45,
+   pro:["Solapas de fieltro para buscar animales escondidos","Espejo sorpresa al final","Cartón, 10 páginas; 4,7 de 5 (448 opiniones)"], con:["Corto: se lee en un momento"]},
+  {n:"¡Cuac! ¡Cuac! (con texturas)", store:"Amazon", url:AMZ("8408064339"), price:7.55,
+   pro:["Texturas para tocar: la cola del conejo, el morro del cerdito…","Cartón, 14 páginas","El más barato"], con:["Los clientes lo ven más para 0–1 años"]},
+  {n:"Así suena la granja (Usborne, sonidos y texturas)", store:"Amazon", url:AMZ("1474929486"), price:14.20,
+   pro:["Al apretar las páginas suenan los animales de la granja","Con texturas","Cartón; 4,7 de 5 (417 opiniones)"], con:["El más ruidoso de los siete"]},
+  {n:"Buenas noches, Gorila (Peggy Rathmann)", store:"Amazon", url:AMZ("0399243003"), price:15.75,
+   pro:["Clásico para la hora de dormir, de 1 a 3 años","Casi sin texto: se cuenta con los dibujos","Cartón; 4,7 de 5 (742 opiniones)"], con:["Formato pequeño (17 × 13 cm)"]},
+  {n:"La pequeña oruga glotona (Eric Carle, cartón grande)", store:"Amazon", url:AMZ("8448871510"), price:15.15,
+   pro:["El clásico de Eric Carle en cartón, de 0 a 3 años","Páginas con agujeros para meter el dedo","Formato grande (21 × 30 cm)"], con:["Edición nueva con pocas opiniones (39), aunque el cuento es muy conocido"]},
+  {n:"El pequeño libro de la noche (con mecanismos)", store:"Amazon", url:AMZ("8408126962"), price:9.45,
+   pro:["5 mecanismos para manos pequeñas: mover los ojos del búho, encender una farola…","Cartón, de 1 a 2 años","4,7 de 5 (668 opiniones)"], con:["Los mecanismos son de cartón: mejor jugar con él"]}
  ]}
 ];
 
@@ -644,6 +665,7 @@ const ICON = {
  busy: SVG('<path d="M16 9C12 6 8 6 4 7v17c4-1 8-1 12 2 4-3 8-3 12-2V7c-4-1-8-1-12 2z"/><path d="M16 9v17"/><circle cx="9.5" cy="15" r="2.5"/><path d="M20 13h5M20 17h4"/>'),
  apilables: SVG('<rect x="7" y="19" width="18" height="7" rx="1.5"/><rect x="9.5" y="12" width="13" height="7" rx="1.5"/><rect x="12" y="5.5" width="8" height="6.5" rx="1.5"/>'),
  juguete: SVG('<path d="M6 21v-5a2 2 0 0 1 2-2h11l3 4v3z"/><path d="M19 14l2-8h4"/><circle cx="9" cy="24" r="2.8"/><circle cx="20" cy="24" r="2.8"/><path d="M10 17.5h5"/>'),
+ cuentos: SVG('<path d="M4 7c4-1.5 8-1 12 2v17c-4-3-8-3.5-12-2z"/><path d="M28 7c-4-1.5-8-1-12 2v17c4-3 8-3.5 12-2z"/><path d="M8 13c1.5-.6 3-.5 4.5.3M8 17c1.5-.6 3-.5 4.5.3M19.5 13.3c1.5-.8 3-.9 4.5-.3"/>'),
  regalo: SVG('<rect x="5" y="12" width="22" height="14" rx="1.5"/><path d="M4 9h24v3H4zM16 9v17"/><path d="M16 9c-2-5-8-5-7-1 .5 1.6 4 1.4 7 1zM16 9c2-5 8-5 7-1-.5 1.6-4 1.4-7 1z"/>')
 };
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -666,7 +688,7 @@ const normSt = v => STATUS.includes(v) ? v : (OLD[v] || "Pendiente");
 const taken = s => s.st !== "Pendiente";
 const bought = s => s.st === "Comprado" || s.st === "Envuelto";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const eur = n => n == null || !isFinite(n) ? "sin precio" : n.toLocaleString("es-ES",{minimumFractionDigits:0,maximumFractionDigits:2}) + " €";
+const eur = n => n == null || !isFinite(n) ? "sin precio" : n.toLocaleString("es-ES",{minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits:2}) + " €";
 const safeUrl = u => { try { const x = new URL(String(u || "")); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } };
 const num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) && n >= 0 && n < 100000 ? Math.round(n*100)/100 : null; };
 const store = {get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
@@ -677,18 +699,36 @@ const S = store.get("carta2-estado", {});
 const MINE = new Set(store.get("carta2-mias", []));   // sorpresas que ha marcado este móvil
 let myName = store.get("carta2-nombre", "");
 let filter = "all", openId = null, formFor = null;   // filter: "all" | "free" | "taken"
+const openGroups = new Set();
 // Option photos saved in fotos/<gift id>-<option index>.jpg (options without one show the gift drawing)
 const PHOTOS = new Set(["arco-0","arco-1","arco-2","arco-3","saco-0","saco-1","saco-2","saco-3","trona-0","trona-1","trona-2","trona-3",
  "sacosilla-0","sacosilla-1","sacosilla-2","sacosilla-3","bano-0","bano-1","bano-2","bano-3","neceser-0","neceser-1","neceser-2","neceser-3",
  "sofa-0","sofa-1","sofa-2","estanteria-0","estanteria-1","estanteria-2","estanteria-3","busy-0","busy-1","busy-2","busy-3",
  "apilables-0","apilables-1","apilables-2","apilables-3","juguete-0","juguete-1","juguete-2","juguete-3","juguete-4","juguete-5",
- "juguete-6","juguete-7","juguete-8"]);
+ "juguete-6","juguete-7","juguete-8","cuentos-0","cuentos-1","cuentos-2","cuentos-3","cuentos-4","cuentos-5","cuentos-6"]);
 const FILTERS = [{k:"all", t:"Todos"}, {k:"free", t:"Libres"}, {k:"taken", t:"Reservados"}];
 const passes = s => filter === "all" || (filter === "free" ? !taken(s) : taken(s));
 const list = () => ITEMS.concat(EXTRAS.map(x => ({id:x.id, name:x.name, dest:x.dest, extra:true,
  why: x.por ? `Lo ha añadido ${x.por}.` : "Añadido a la carta.",
  opts:[{n:x.name, store:x.store || "", url:x.url, price:x.price, pro:[], con:[]}]})));
 const st = it => S[it.id] || (S[it.id] = {sel:0, st:"Pendiente", por:"", nota:"", dest:it.dest, pago:null, sorpresa:false, t:0});
+// Gifts with multi:true can be given several times: each option is its own reservable unit, saved as "<gift id><option index>"
+const subs = it => it.opts.map((o, j) => ({id: it.id + j, name: o.n, dest: it.dest, why: "", opts: [o], group: it.id, gi: j}));
+const units = () => list().flatMap(it => it.multi ? subs(it) : [it]);
+const isTaken = it => it.multi ? subs(it).some(u => taken(st(u))) : taken(st(it));
+const isFree = it => it.multi ? subs(it).some(u => !taken(st(u))) : !taken(st(it));
+const showsIn = it => filter === "all" || (filter === "free" ? isFree(it) : isTaken(it));
+const destOf = it => it.multi ? it.dest : st(it).dest;
+const photoKey = (it, j) => it.group ? `${it.group}-${it.gi}` : `${it.id}-${j}`;
+const iconOf = it => ICON[it.group || it.id] || ICON.regalo;
+const thumbOf = it => it.group && PHOTOS.has(photoKey(it, 0)) ? `<img src="fotos/${photoKey(it, 0)}.jpg" alt="" loading="lazy" width="44" height="44">` : iconOf(it);
+// Approximate total: a multi gift counts what has been reserved, or its first option while nothing is
+function totals(L){ let tot = 0, unk = 0;
+ L.forEach(it => { let p;
+  if (it.multi) { const r = subs(it).filter(u => taken(st(u))); p = r.length ? r.reduce((a, u) => a + (priceOf(u, st(u)) ?? 0), 0) : it.opts[0].price; }
+  else p = priceOf(it, st(it));
+  if (p == null) unk++; else tot += p; });
+ return `Total aproximado: ${eur(tot)}${unk ? ` (${unk} sin precio)` : ""}`; }
 const hidden = (it, s) => s.sorpresa && !MINE.has(it.id);
 const priceOf = (it, s) => s.pago != null ? s.pago : (it.opts[s.sel] || it.opts[0]).price;
 const saveLocal = () => { store.set("carta2-estado", S); store.set("carta2-extras", EXTRAS); };
@@ -713,15 +753,15 @@ function actionHTML(it, s){
 function detHTML(it, s){
  const h = hidden(it, s);
  return `<div class="det">
-  <p class="why">${esc(it.why)}</p>
+  ${it.why ? `<p class="why">${esc(it.why)}</p>` : ""}
   <div class="cw">
   ${it.opts.length > 1 ? `<button class="cnav prev" type="button" data-step="-1" aria-label="Opción anterior">←</button><button class="cnav next" type="button" data-step="1" aria-label="Opción siguiente">→</button>` : ""}
   <div class="carr" data-for="${it.id}" role="radiogroup" aria-label="Opciones de ${esc(it.name)}">${it.opts.map((o,j) => `
    <div class="opt${j === s.sel ? " on" : ""}" data-it="${it.id}" data-j="${j}" role="radio" aria-checked="${j === s.sel}" tabindex="0">
-    ${PHOTOS.has(`${it.id}-${j}`) ? `<div class="ph"><img src="fotos/${it.id}-${j}.jpg" alt="${esc(o.n)}" loading="lazy" width="600" height="600"></div>`
-     : `<div class="ph none">${ICON[it.id] || ICON.regalo}</div>`}
+    ${PHOTOS.has(photoKey(it, j)) ? `<div class="ph"><img src="fotos/${photoKey(it, j)}.jpg" alt="${esc(o.n)}" loading="lazy" width="600" height="600"></div>`
+     : `<div class="ph none">${iconOf(it)}</div>`}
     <div class="ob">
-    <div class="ot"><span class="on-badge">${j === s.sel ? "Elegido" : (j === 0 ? "Recomendado" : "Alternativa")}</span><span class="oprice${o.price == null ? " tbd" : ""}">${eur(o.price)}</span></div>
+    <div class="ot"><span class="on-badge">${it.group ? "" : j === s.sel ? "Elegido" : (j === 0 ? "Recomendado" : "Alternativa")}</span><span class="oprice${o.price == null ? " tbd" : ""}">${eur(o.price)}</span></div>
     <p class="oname">${esc(o.n)}</p>
     ${o.url ? `<p class="meta"><a href="${esc(o.url)}" target="_blank" rel="noopener">Ver en ${esc(o.store || "la tienda")}</a></p>` : ""}
     ${o.pro.length || o.con.length ? `<ul class="pc">${o.pro.map(x => `<li class="p">${esc(x)}</li>`).join("")}${o.con.map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -744,13 +784,29 @@ function cardHTML(it, idx){
  const s = st(it), o = it.opts[s.sel] || it.opts[0], p = priceOf(it, s), open = openId === it.id;
  return `<article class="g${taken(s) ? " taken" : ""}${open ? " open" : ""}" id="g-${it.id}" data-id="${it.id}">
   <button class="row" type="button" data-open="${it.id}" aria-expanded="${open}">
-   <span class="ico">${ICON[it.id] || ICON.regalo}</span>
+   <span class="ico">${thumbOf(it)}</span>
    <span class="nm">${esc(it.name)}</span>
    <span class="pr${p == null ? " tbd" : ""}">${eur(p)}${CHEV}</span>
-   <span class="op">${esc(o.n)}</span>
+   <span class="op">${esc(it.group ? (o.store ? "En " + o.store : "") : o.n)}</span>
   </button>
   <div class="act">${actionHTML(it, s)}</div>
   ${open ? detHTML(it, s) : ""}
+ </article>`;
+}
+
+// A gift that can be given several times: opens into one card per option, each reserved on its own
+function groupHTML(it){
+ const U = subs(it), n = U.filter(u => taken(st(u))).length, open = openGroups.has(it.id);
+ const vis = U.filter(u => passes(st(u)));
+ return `<article class="g grp${n ? " taken" : ""}${open ? " open" : ""}" id="g-${it.id}">
+  <button class="row" type="button" data-group="${it.id}" aria-expanded="${open}">
+   <span class="ico">${iconOf(it)}</span>
+   <span class="nm">${esc(it.name)}</span>
+   <span class="pr tbd">${U.length} opciones${CHEV}</span>
+   <span class="op">Se pueden regalar varios · ${n ? `${n} reservado${n > 1 ? "s" : ""}` : "ninguno reservado"}</span>
+  </button>
+  ${open ? `<div class="det"><p class="why">${esc(it.why)}</p><div class="subs">${vis.map(u => cardHTML(u)).join("")}</div></div>`
+   : `<div class="act"><button class="btn small ghost" type="button" data-group="${it.id}">Ver las ${U.length} opciones</button></div>`}
  </article>`;
 }
 
@@ -758,10 +814,9 @@ function render(){
  const L = list();
  let html = "";
  SECTIONS.forEach(sec => {
-  const items = L.filter(it => st(it).dest === sec.k);
-  const vis = items.filter(it => passes(st(it)));
+  const vis = L.filter(it => destOf(it) === sec.k && showsIn(it));
   if (!vis.length) return;   // skip groups left empty
-  html += `<section class="sec" id="sec-${sec.k}">${vis.map(cardHTML).join("")}</section>`;
+  html += `<section class="sec" id="sec-${sec.k}">${vis.map(it => it.multi ? groupHTML(it) : cardHTML(it)).join("")}</section>`;
  });
  if (!html) html = `<p class="empty">${filter === "free" ? "¡Ya está todo reservado!" : "Todavía no hay nada reservado."}</p>`;
  const ae = document.activeElement, keep = ae && ae.dataset && ae.dataset.f && ae.closest(".g") ? [ae.closest(".g").dataset.id, ae.dataset.f, ae.selectionStart] : null;
@@ -772,22 +827,21 @@ function render(){
  if (keep) { const el = document.querySelector(`#g-${keep[0]} [data-f="${keep[1]}"]`); if (el) { el.focus(); try { el.setSelectionRange(keep[2], keep[2]); } catch (e) {} } }
  if (formFor) { const f = document.querySelector(`[data-rf="${formFor}"] input[name=who]`); if (f && !keep) f.focus(); }
  // Filtro y resumen
- const nFree = L.filter(it => !taken(st(it))).length, count = {all: L.length, free: nFree, taken: L.length - nFree};
+ const got = L.filter(isTaken).length, count = {all: L.length, free: L.filter(isFree).length, taken: got};
  document.getElementById("bar").innerHTML = FILTERS.map(f => `<button type="button" data-filter="${f.k}" aria-pressed="${filter === f.k}">${f.t}<b>${count[f.k]}</b></button>`).join("");
- const got = L.filter(it => taken(st(it))).length; let tot = 0, unk = 0;
- L.forEach(it => { const p = priceOf(it, st(it)); if (p == null) unk++; else tot += p; });
  document.getElementById("sBig").innerHTML = `${got}<small>/${L.length}</small>`;
  document.getElementById("sLine1").innerHTML = `<b>regalos ya tienen dueño</b>`;
- document.getElementById("sLine2").textContent = `Total aproximado: ${eur(tot)}${unk ? ` (${unk} sin precio)` : ""}`;
+ document.getElementById("sLine2").textContent = totals(L);
  document.getElementById("cane").style.width = (L.length ? got/L.length*100 : 0) + "%";
 }
 
 // ====== Interacción (un solo escuchador para toda la lista) ======
 const listEl = document.getElementById("list");
-const findIt = id => list().find(x => x.id === id);
+const findIt = id => units().find(x => x.id === id);
 listEl.addEventListener("click", e => {
- const t = e.target.closest("[data-open],[data-res],[data-buy],[data-cancel],[data-del],.opt");
+ const t = e.target.closest("[data-group],[data-open],[data-res],[data-buy],[data-cancel],[data-del],.opt");
  if (!t || e.target.closest("a")) return;
+ if (t.dataset.group) { const g = t.dataset.group; if (openGroups.has(g)) openGroups.delete(g); else openGroups.add(g); render(); return; }
  if (t.dataset.open) { openId = openId === t.dataset.open ? null : t.dataset.open; render(); return; }
  if (t.dataset.res) { formFor = t.dataset.res; render(); return; }
  if (t.dataset.buy) { const it = findIt(t.dataset.buy), s = st(it);
@@ -843,8 +897,7 @@ function change(it, patch, fromEl, quiet){
  if (!was && taken(s) && fromEl) boom(fromEl);
  Sync.push("regalo", it.id, s, quiet ? 700 : 0);
 }
-function paintSummaryOnly(){ const L = list(); let tot = 0, unk = 0; L.forEach(it => { const p = priceOf(it, st(it)); if (p == null) unk++; else tot += p; });
- document.getElementById("sLine2").textContent = `Total aproximado: ${eur(tot)}${unk ? ` (${unk} sin precio)` : ""}`; }
+function paintSummaryOnly(){ document.getElementById("sLine2").textContent = totals(list()); }
 
 function removeExtra(id){ const x = EXTRAS.find(e => e.id === id); EXTRAS = EXTRAS.filter(e => e.id !== id); delete S[id]; openId = null; saveLocal(); render();
  if (x) Sync.push("extra", id, {...x, borrado:true, t:Date.now()}, 0); }
@@ -903,9 +956,12 @@ function boom(el){
 // Copiar la lista para WhatsApp
 document.getElementById("copy").addEventListener("click", async () => {
  const T = ["Carta de Gabriel a Papá Noel y a los Reyes Magos", ""];
- SECTIONS.forEach(sec => { const items = list().filter(it => st(it).dest === sec.k); if (!items.length) return;
-  items.forEach(it => { const s = st(it), o = it.opts[s.sel] || it.opts[0];
-   T.push(`- ${it.name}: ${eur(priceOf(it, s))}. ${s.st === "Pendiente" ? "Sin reservar" : s.st + (s.por && !s.sorpresa ? " por " + s.por : "")}`); }); });
+ const line = (it, s) => s.st === "Pendiente" ? "Sin reservar" : s.st + (s.por && !s.sorpresa ? " por " + s.por : "");
+ SECTIONS.forEach(sec => { list().filter(it => destOf(it) === sec.k).forEach(it => {
+  if (!it.multi) { const s = st(it); T.push(`- ${it.name}: ${eur(priceOf(it, s))}. ${line(it, s)}`); return; }
+  const r = subs(it).filter(u => taken(st(u)));
+  T.push(`- ${it.name} (se pueden regalar varios): ${r.length ? "" : "ninguno reservado todavía"}`);
+  r.forEach(u => T.push(`   · ${u.name}: ${eur(priceOf(u, st(u)))}. ${line(u, st(u))}`)); }); });
  T.push("");
  if (/^https:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href)) T.push("Reserva lo que vayas a regalar aquí: " + location.href);
  try { await navigator.clipboard.writeText(T.join("\n")); document.getElementById("msg").textContent = "Copiada. Pégala en WhatsApp."; }
