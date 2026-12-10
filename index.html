@@ -347,7 +347,7 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
 .paper{background:var(--paper);border-radius:18px;padding:16px 14px 22px}
 @media(min-width:600px){.paper{padding:26px 28px 30px}}
 .sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
-.sum .big{grid-row:span 2;font:700 44px/1 Caveat,cursive;color:var(--red)}
+.sum .big{font:700 44px/1 Caveat,cursive;color:var(--red)}
 .sum .big small{font-size:.5em;color:var(--mute)}
 .sum p{font-size:15px;color:var(--mute)}
 .sum b{color:var(--ink)}
@@ -370,7 +370,6 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
   <div class="sum">
    <div class="big" id="sBig">0<small>/0</small></div>
    <p id="sLine1"><b>regalos ya tienen dueño</b></p>
-   <p id="sLine2">Total aproximado</p>
    <div class="cane"><i id="cane"></i></div>
   </div>
   <p class="sync" id="sync"><span class="dot" id="dot"></span><span id="syncTxt">Cargando la lista…</span></p>
@@ -382,8 +381,7 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
     <div class="ag">
      <label class="w2">Qué es<input name="aName" maxlength="60" placeholder="Ej.: pelota sensorial" required></label>
      <label class="w2">Enlace (opcional)<input name="aUrl" type="url" inputmode="url" placeholder="https://…"></label>
-     <label>Tienda<input name="aStore" maxlength="30" placeholder="Amazon…"></label>
-     <label>Precio<input name="aPrice" inputmode="decimal" placeholder="€"></label>
+     <label class="w2">Tienda<input name="aStore" maxlength="30" placeholder="Amazon…"></label>
     </div>
     <button class="btn" type="submit">Añadir a la carta</button>
     <p class="amsg" id="aMsg" role="status"></p>
@@ -498,7 +496,6 @@ main{position:relative;z-index:1;max-width:760px;margin:-34px auto 0;padding:0 1
  <details><summary>Antes de comprar</summary>
   <p>Tallas: los sacos van por altura, no por edad. Ahora usa ropa de 9–12 meses, así que la talla de 75–85 cm (o 80 cm) le sirve ahora y hasta pasado el año.</p>
   <p>Seguridad: ancla la estantería a la pared. El asiento de baño no es un dispositivo de seguridad: nunca le dejes solo en el agua. Vigila el arco y las piezas de velcro del libro.</p>
-  <p>Precios consultados el 6 y el 7 de diciembre de 2026. Los que pone "sin precio" no se han podido ver: quien lo compre puede escribir lo que le costó.</p>
  </details>
  <button class="btn" id="copy" type="button">Copiar la lista para WhatsApp</button>
  <p id="msg" role="status"></p>
@@ -515,138 +512,138 @@ const AMZ = a => "https://www.amazon.es/dp/" + a;
 const DEST = {pn:"Papá Noel · Madrid", al:"Papá Noel · Algeciras", rm:"Reyes · Algeciras"};
 const ITEMS = [
  {id:"arco", name:"Arco de escalada con cojín", dest:"pn", why:"Para gatear por debajo, trepar cuando empiece a ponerse de pie y, dado la vuelta, como balancín. Es grande: mejor que se quede en Madrid.", opts:[
-  {n:"Arco Montessori de madera con cojín (Deryan)", store:"Decathlon", url:"https://www.decathlon.es/es/search?Ntt=arco%20escalada%20madera%20cojin%20montessori%20negro", price:54.95,
-   pro:["Incluye cojín: sirve también de balancín","Precio contenido para madera maciza","30 días de devolución"], con:["Lo vende un tercero (Deryan) y solo tiene 1 opinión","No indica carga máxima ni norma EN 71 en la ficha"], v:"Tu elección es buena calidad-precio. Pide al vendedor la norma EN 71 antes de comprarlo."},
-  {n:"RELAX4LIFE arco 3 en 1 con cojín extraíble", store:"Amazon", url:AMZ("B0BYJRGP9L"), price:69.99,
+  {n:"Arco Montessori de madera con cojín (Deryan)", store:"Decathlon", url:"https://www.decathlon.es/es/search?Ntt=arco%20escalada%20madera%20cojin%20montessori%20negro",
+   pro:["Incluye cojín: sirve también de balancín","Madera maciza","30 días de devolución"], con:["Lo vende un tercero (Deryan) y solo tiene 1 opinión","No indica carga máxima ni norma EN 71 en la ficha"], v:"Tu elección es buena. Pide al vendedor la norma EN 71 antes de comprarlo."},
+  {n:"RELAX4LIFE arco 3 en 1 con cojín extraíble", store:"Amazon", url:AMZ("B0BYJRGP9L"),
    pro:["Cojín de algodón extraíble: también balancín","Bordes redondeados y correas del cojín sujetas"], con:["Pocas opiniones (8)"]},
-  {n:"AIYAPLAY arco 2 en 1 y caballito balancín", store:"Amazon", url:AMZ("B0G3NNSLXX"), price:44.99,
+  {n:"AIYAPLAY arco 2 en 1 y caballito balancín", store:"Amazon", url:AMZ("B0G3NNSLXX"),
    pro:["Madera maciza con bordes suaves","Se convierte en balancín, con asas"], con:["Sin cojín","Muy pocas opiniones (3)"]},
-  {n:"LEADZM arco 5 en 1 con cojín y mesa sensorial", store:"Amazon", url:AMZ("B0FH1QFF7J"), price:74.99,
-   pro:["Cojín de algodón: se convierte en mecedora","Incluye mesa sensorial con bandeja plegable y pizarra"], con:["El más caro de los cuatro","Pocas opiniones (17)"]}
+  {n:"LEADZM arco 5 en 1 con cojín y mesa sensorial", store:"Amazon", url:AMZ("B0FH1QFF7J"),
+   pro:["Cojín de algodón: se convierte en mecedora","Incluye mesa sensorial con bandeja plegable y pizarra"], con:["Pocas opiniones (17)"]}
  ]},
  {id:"saco", multi:true, name:"Saco de dormir con perneras", dest:"pn", why:"Para el invierno en Madrid. Con mangas que se quitan también os vale en Algeciras, que es más templado.", opts:[
-  {n:"Mosebears con perneras y mangas desmontables (el de tu lista)", store:"Amazon", url:AMZ("B07X8WNYKH"), price:null,
+  {n:"Mosebears con perneras y mangas desmontables (el de tu lista)", store:"Amazon", url:AMZ("B07X8WNYKH"),
    pro:["El que teníais elegido","Mangas desmontables: Madrid con mangas, Algeciras sin ellas","Algodón, con cremallera doble para cambiar el pañal"],
-   con:["Precio según la talla"], warn:"Ojo: el enlace abre la talla de 3–4 años. Elegid la de su altura (75–85 cm)."},
-  {n:"molis&co. pijama manta 2,5 TOG con mangas desmontables y calcetines", store:"Amazon", url:AMZ("B0BJ2WN2F4"), price:44.95,
-   pro:["Perneras con calcetines antideslizantes y mangas desmontables","2,5 TOG: para habitaciones de 16 a 21 °C","Algodón 100 %, certificado Oeko-Tex","Muy bien valorado: 4,8 de 5 (más de 2.700 opiniones)"], con:["El más caro de los cuatro"], warn:"El enlace abre la talla de 1 año: comprobad que corresponde a su altura."},
-  {n:"Unnivoll 2,5 TOG con pies y mangas desmontables", store:"Amazon", url:AMZ("B0D8B8CXQP"), price:27.99,
-   pro:["Algodón, 2,5 TOG","Mangas desmontables","Cremallera de doble sentido para el pañal"], con:["Precio según la talla"], warn:"El enlace abre la talla de 70 cm: elegid la de su altura (75–85 cm)."},
-  {n:"Chilsuessy con pies y manga larga desmontable", store:"Amazon", url:AMZ("B0FR9JGD4L"), price:32.39,
+   con:[], warn:"Ojo: el enlace abre la talla de 3–4 años. Elegid la de su altura (75–85 cm)."},
+  {n:"molis&co. pijama manta 2,5 TOG con mangas desmontables y calcetines", store:"Amazon", url:AMZ("B0BJ2WN2F4"),
+   pro:["Perneras con calcetines antideslizantes y mangas desmontables","2,5 TOG: para habitaciones de 16 a 21 °C","Algodón 100 %, certificado Oeko-Tex","Muy bien valorado: 4,8 de 5 (más de 2.700 opiniones)"], con:[], warn:"El enlace abre la talla de 1 año: comprobad que corresponde a su altura."},
+  {n:"Unnivoll 2,5 TOG con pies y mangas desmontables", store:"Amazon", url:AMZ("B0D8B8CXQP"),
+   pro:["Algodón, 2,5 TOG","Mangas desmontables","Cremallera de doble sentido para el pañal"], con:[], warn:"El enlace abre la talla de 70 cm: elegid la de su altura (75–85 cm)."},
+  {n:"Chilsuessy con pies y manga larga desmontable", store:"Amazon", url:AMZ("B0FR9JGD4L"),
    pro:["Perneras y mangas desmontables","Fibra de bambú natural"], con:["Pocas opiniones (53)","La ficha no indica los TOG"], warn:"Elegid la talla de su altura (75–85 cm) y el color."}
  ]},
  {id:"trona", name:"Trona de viaje", dest:"pn", why:"Para comer en casa de la familia en Algeciras y en restaurantes. Que llegue antes del 26 para llevarla.", opts:[
-  {n:"Asalvo trona de viaje Erizo", store:"Amazon", url:AMZ("B0CYY3G9TC"), price:32,
-   pro:["Pesa menos de 1 kg y se pliega","Arnés de seguridad","Se ata a cualquier silla"], con:["Precio entre 29 y 36 € según el día"], v:"Buena elección: ligera, barata y de una marca española con repuestos."},
-  {n:"Asalvo trona de viaje Hummus", store:"Carrefour", url:"https://www.carrefour.es/?q=asalvo%20trona%20viaje", price:27.99,
+  {n:"Asalvo trona de viaje Erizo", store:"Amazon", url:AMZ("B0CYY3G9TC"),
+   pro:["Pesa menos de 1 kg y se pliega","Arnés de seguridad","Se ata a cualquier silla"], con:[], v:"Buena elección: ligera y de una marca española con repuestos."},
+  {n:"Asalvo trona de viaje Hummus", store:"Carrefour", url:"https://www.carrefour.es/?q=asalvo%20trona%20viaje",
    pro:["Cumple la norma EN 16120","Recogida en tienda gratis"], con:["Solo si os gusta más el diseño"]},
-  {n:"Nuby elevador de silla plegable con bolsillo", store:"Amazon", url:AMZ("B0D4ZM7M3T"), price:24.99,
+  {n:"Nuby elevador de silla plegable con bolsillo", store:"Amazon", url:AMZ("B0D4ZM7M3T"),
    pro:["Se pliega en una bolsa ligera","De 6 a 36 meses (hasta 15 kg), cinturón de 3 puntos","Funda lavable a máquina; más de 3.700 opiniones"], con:["Sin respaldo alto"]},
-  {n:"Jané Booster, trona portátil de viaje", store:"Amazon", url:AMZ("B0D9BF13GF"), price:42.84,
-   pro:["Marca conocida; de 6 a 36 meses (hasta 15 kg)","Se fija al asiento y al respaldo de la silla","Compartimento para baberos y pañales"], con:["La más cara de las cuatro"]}
+  {n:"Jané Booster, trona portátil de viaje", store:"Amazon", url:AMZ("B0D9BF13GF"),
+   pro:["Marca conocida; de 6 a 36 meses (hasta 15 kg)","Se fija al asiento y al respaldo de la silla","Compartimento para baberos y pañales"], con:[]}
  ]},
  {id:"sacosilla", name:"Saco de silla de paseo", dest:"pn", why:"Para los paseos de invierno. Mejor para Papá Noel: en Reyes ya ha pasado medio invierno.", opts:[
-  {n:"Jané Nest universal", store:"El Corte Inglés", url:"https://www.elcorteingles.es/search-nwx/1/?s=jane%20saco%20nest", price:null,
-   pro:["Universal: silla de paseo y silla de coche grupo 0","3 puntos de regulación de largo","Se abre de 4 maneras"], con:["Precio por confirmar"], v:"Recomendado porque el Dart está agotado: misma marca y también universal."},
-  {n:"Jané Dart (el de tu lista)", store:"Jané", url:"https://janeworld.com/products/saco-dart", price:74.95,
+  {n:"Jané Nest universal", store:"El Corte Inglés", url:"https://www.elcorteingles.es/search-nwx/1/?s=jane%20saco%20nest",
+   pro:["Universal: silla de paseo y silla de coche grupo 0","3 puntos de regulación de largo","Se abre de 4 maneras"], con:[], v:"Recomendado porque el Dart está agotado: misma marca y también universal."},
+  {n:"Jané Dart (el de tu lista)", store:"Jané", url:"https://janeworld.com/products/saco-dart",
    pro:["Exterior repelente al agua, forro polar","Cremalleras bidireccionales"], con:["Agotado en todos los colores en la web de Jané","Sin opiniones"], warn:"Agotado ahora mismo."},
-  {n:"MIWMIW BABY saco polar universal", store:"Carrefour", url:"https://www.carrefour.es/saco-polar-de-silla-de-paseo-universal-saco-carrito-de-bebe-invierno-desmontable-impermeable-y-transpirable/8445691902905/p", price:49.99,
+  {n:"MIWMIW BABY saco polar universal", store:"Carrefour", url:"https://www.carrefour.es/saco-polar-de-silla-de-paseo-universal-saco-carrito-de-bebe-invierno-desmontable-impermeable-y-transpirable/8445691902905/p",
    pro:["Universal, impermeable y transpirable","Interior de coralina, suave y calentito","Desmontable; envío gratis"], con:["Lo vende otra tienda a través de Carrefour","Sin opiniones"]},
-  {n:"Walking Mum Besties 3,5 TOG, color musgo", store:"Walking Mum", url:"https://walkingmum.com/producto/saco-silla-invierno-tog-35-besties-musgo/", price:99.50,
-   pro:["3,5 TOG: mucho abrigo para el invierno","Exterior impermeable y parte trasera antisudor","Se adapta a la mayoría de sillas; lavable a 30 °C"], con:["El más caro de los cuatro","Mucho abrigo para Algeciras"]}
+  {n:"Walking Mum Besties 3,5 TOG, color musgo", store:"Walking Mum", url:"https://walkingmum.com/producto/saco-silla-invierno-tog-35-besties-musgo/",
+   pro:["3,5 TOG: mucho abrigo para el invierno","Exterior impermeable y parte trasera antisudor","Se adapta a la mayoría de sillas; lavable a 30 °C"], con:["Mucho abrigo para Algeciras"]}
  ]},
  {id:"bano", name:"Asiento de baño con indicador de temperatura", dest:"al", why:"Para bañarle sentado ahora que ya se sostiene solo, con indicador de la temperatura del agua.", opts:[
-  {n:"MS BabyWorld asiento antideslizante con temperatura, 6–24 meses (el de tu lista)", store:"Amazon", url:AMZ("B0G159MRXV"), price:null,
-   pro:["El que teníais elegido","Para bebés que ya se sientan","Indicador de temperatura del agua"], con:["Precio por confirmar"], v:"Encaja con sus 9 meses."},
-  {n:"Asiento de baño sin marca (rosa)", store:"Amazon", url:AMZ("B0H147YBRJ"), price:null,
-   pro:["Asiento de baño con respaldo"], con:["Sin marca","Precio por confirmar"]},
-  {n:"Aragallant asiento de baño 6+ meses con 4 ventosas", store:"Amazon", url:AMZ("B0F23ZFS3X"), price:33.19,
+  {n:"MS BabyWorld asiento antideslizante con temperatura, 6–24 meses (el de tu lista)", store:"Amazon", url:AMZ("B0G159MRXV"),
+   pro:["El que teníais elegido","Para bebés que ya se sientan","Indicador de temperatura del agua"], con:[], v:"Encaja con sus 9 meses."},
+  {n:"Asiento de baño sin marca (rosa)", store:"Amazon", url:AMZ("B0H147YBRJ"),
+   pro:["Asiento de baño con respaldo"], con:["Sin marca"]},
+  {n:"Aragallant asiento de baño 6+ meses con 4 ventosas", store:"Amazon", url:AMZ("B0F23ZFS3X"),
    pro:["Cubierto de silicona suave","4 ventosas para bañera o ducha","Incluye juguetes para el agua"], con:["Sin indicador de temperatura"]},
-  {n:"Bebeconfort asiento de baño giratorio", store:"Amazon", url:AMZ("B0CSNTQ6QB"), price:24.99,
+  {n:"Bebeconfort asiento de baño giratorio", store:"Amazon", url:AMZ("B0CSNTQ6QB"),
    pro:["Gira 360° para lavarle mejor","Respaldo ergonómico y 4 ventosas","Marca conocida, más de 2.300 opiniones"], con:["Sin indicador de temperatura"], warn:"Solo hasta 10 kg: le durará poco."}
  ]},
  {id:"neceser", name:"Neceser de viaje", dest:"pn", why:"Para el viaje: gel, loción y crema del pañal en tamaño viaje.", opts:[
-  {n:"Suavinex neceser de viaje (farmacia online)", store:"Promofarma", url:"https://www.promofarma.com/search?q=suavinex%20neceser%20viaje", price:18.90,
-   pro:["Gel-champú 100 ml, loción 100 ml, pomada del pañal 75 ml y colonia 50 ml","Más barato que en farmacia física"], con:["Pocas unidades a ese precio"], v:"El mismo pack se encuentra en farmacias online por 19–20 €."},
-  {n:"El pack de tu lista", store:"Amazon", url:AMZ("B088RYMGJZ"), price:null,
-   pro:["El que teníais elegido"], con:["No he podido ver el precio"]},
-  {n:"Mustela neceser Blue Indispensable", store:"Amazon", url:AMZ("B0778VCWHS"), price:26.15,
+  {n:"Suavinex neceser de viaje (farmacia online)", store:"Promofarma", url:"https://www.promofarma.com/search?q=suavinex%20neceser%20viaje",
+   pro:["Gel-champú 100 ml, loción 100 ml, pomada del pañal 75 ml y colonia 50 ml"], con:[]},
+  {n:"El pack de tu lista", store:"Amazon", url:AMZ("B088RYMGJZ"),
+   pro:["El que teníais elegido"], con:[]},
+  {n:"Mustela neceser Blue Indispensable", store:"Amazon", url:AMZ("B0778VCWHS"),
    pro:["Crema del pañal 50 ml, agua limpiadora 100 ml","Gel de lavanda 100 ml y leche corporal 100 ml"], con:["Sin colonia"]},
-  {n:"Suavinex neceser canastilla de tela", store:"Amazon", url:AMZ("B0H94GVHVG"), price:23.85,
+  {n:"Suavinex neceser canastilla de tela", store:"Amazon", url:AMZ("B0H94GVHVG"),
    pro:["Gel-champú 100 ml, loción hidratante 100 ml","Crema del pañal 30 ml y colonia 50 ml"], con:["Pensado como canastilla de recién nacido"]}
  ]},
  {id:"sofa", name:"Sofá infantil convertible", dest:"pn", why:"Un sofá infantil que se convierte en cama o tumbona. Es voluminoso, mejor en Madrid.", opts:[
-  {n:"El de tu lista (MAMIZO)", store:"Amazon", url:AMZ("B0HPDY2YQ5"), price:null,
+  {n:"El de tu lista (MAMIZO)", store:"Amazon", url:AMZ("B0HPDY2YQ5"),
    pro:["Funda extraíble y lavable (según el título)"], con:["No he podido abrir la ficha","MAMIZO tiene pocas opiniones en general"], v:"Antes de comprarlo, mira la edad mínima: muchos son a partir de 1 año."},
-  {n:"MISIOO Cubie, sillón plegable de pana", store:"Amazon", url:AMZ("B0GWQBTHM5"), price:55.99,
+  {n:"MISIOO Cubie, sillón plegable de pana", store:"Amazon", url:AMZ("B0GWQBTHM5"),
    pro:["Sillón que se despliega para tumbarse","Funda de pana suave","Medidas de niño: 47 × 42 × 39 cm"], con:["Pocas opiniones (66)"]},
-  {n:"KidBloom sofá infantil 3 en 1", store:"Amazon", url:AMZ("B0F59RJW55"), price:60.99,
+  {n:"KidBloom sofá infantil 3 en 1", store:"Amazon", url:AMZ("B0F59RJW55"),
    pro:["Sillón, tumbona o cama","Espuma de alta densidad, ligero","Funda de peluche con cremallera, lavable"], con:["La marca lo indica para 1–3 años"]}
  ]},
  {id:"estanteria", name:"Estantería de libros", dest:"pn", why:"Para que vea las portadas y elija sus cuentos. Es mueble: mejor en Madrid.", opts:[
-  {n:"MHJY doble cara con bolsillos de tela (la de tu lista)", store:"Amazon", url:AMZ("B0FLDRCTYV"), price:null,
-   pro:["Doble cara, 4 niveles","Con asa para moverla"], con:["Precio por confirmar","Ánclala a la pared aunque sea baja"], v:"Buena idea: los libros de frente son lo que mejor funciona a esta edad."},
-  {n:"Wdmiya en forma de elefante, 4 niveles", store:"Amazon", url:"https://www.amazon.es/s?k=Wdmiya+estanteria+infantil+elefante", price:null,
-   pro:["Diseño infantil, madera"], con:["Precio por confirmar"]},
-  {n:"SONGMICS librería infantil de tela, 4 niveles", store:"Amazon", url:AMZ("B0H881XZ3Z"), price:18.69,
-   pro:["60 cm de alto: llega solo a sus cuentos","Portadas a la vista","La más barata"], con:["Estructura de tubo de acero y tela, no madera"]},
-  {n:"Librería Montessori de madera, doble cara", store:"Amazon", url:AMZ("B0FV2YYBW6"), price:32.99,
+  {n:"MHJY doble cara con bolsillos de tela (la de tu lista)", store:"Amazon", url:AMZ("B0FLDRCTYV"),
+   pro:["Doble cara, 4 niveles","Con asa para moverla"], con:["Ánclala a la pared aunque sea baja"], v:"Buena idea: los libros de frente son lo que mejor funciona a esta edad."},
+  {n:"Wdmiya en forma de elefante, 4 niveles", store:"Amazon", url:"https://www.amazon.es/s?k=Wdmiya+estanteria+infantil+elefante",
+   pro:["Diseño infantil, madera"], con:[]},
+  {n:"SONGMICS librería infantil de tela, 4 niveles", store:"Amazon", url:AMZ("B0H881XZ3Z"),
+   pro:["60 cm de alto: llega solo a sus cuentos","Portadas a la vista"], con:["Estructura de tubo de acero y tela, no madera"]},
+  {n:"Librería Montessori de madera, doble cara", store:"Amazon", url:AMZ("B0FV2YYBW6"),
    pro:["Madera maciza de pino y tela oxford","Doble cara, 4 niveles","Patas antideslizantes"], con:["Más pequeña: 43 × 34 × 34 cm"]}
  ]},
  {id:"busy", multi:true, name:"Libro de actividades (busy book)", dest:"rm", why:"Pequeño y ligero: perfecto para el viaje de vuelta del día 8.", opts:[
-  {n:"hahaland busy book (el de tu lista)", store:"Amazon", url:AMZ("B0H2H42MGN"), price:null,
+  {n:"hahaland busy book (el de tu lista)", store:"Amazon", url:AMZ("B0H2H42MGN"),
    pro:["Muy bien valorado para viajes y restaurantes","Tela, sin pilas"], con:["Desde 12 meses","Las piezas de velcro se pierden: supervisa"], v:"Buen regalo de Reyes: le durará hasta los 2–3 años."},
-  {n:"Busy Board Monster 20 en 1 con doble sujeción", store:"Amazon", url:AMZ("B0DPQN3LKM"), price:26.99,
+  {n:"Busy Board Monster 20 en 1 con doble sujeción", store:"Amazon", url:AMZ("B0DPQN3LKM"),
    pro:["10 paneles con más de 20 actividades","Doble sujeción: se pierden menos piezas","Incluye pizarra reutilizable"], con:["Algunas actividades son para más mayores"]},
-  {n:"Busy book de animales de la granja, en español", store:"Amazon", url:AMZ("B0DZZHSX4L"), price:20.89,
+  {n:"Busy book de animales de la granja, en español", store:"Amazon", url:AMZ("B0DZZHSX4L"),
    pro:["20 actividades, todo en español","Fieltro grueso y velcro reforzado","Compacto para viajar"], con:["Pocas opiniones (48)"]},
-  {n:"Libro interactivo de fieltro, 10 páginas", store:"Amazon", url:AMZ("B0FLPQWJPM"), price:19.99,
+  {n:"Libro interactivo de fieltro, 10 páginas", store:"Amazon", url:AMZ("B0FLPQWJPM"),
    pro:["Ligero y compacto para el viaje","Bordes cosidos suaves"], con:["Sin marca conocida"]}
  ]},
  {id:"apilables", name:"Bloques apilables sensoriales", dest:"rm", why:"Para apilar, encajar y morder: muy de su edad.", opts:[
-  {n:"LEADSTAR bloques apilables amarillos (los de tu lista)", store:"Amazon", url:AMZ("B0C3LMVL3N"), price:12.99,
-   pro:["Desde 6 meses","Blandos, sirven de mordedor"], con:["Juguete sencillo"], v:"Barato y acertado."},
-  {n:"LEADSTAR en azul", store:"Amazon", url:"https://www.amazon.es/s?k=LEADSTAR+bloques+apilables+azul", price:11.99,
-   pro:["El mismo, 1 € más barato"], con:["Solo cambia el color"]},
-  {n:"mushie vasos apilables, 8 tazas", store:"Amazon", url:AMZ("B08LT6NVXK"), price:14.99,
+  {n:"LEADSTAR bloques apilables amarillos (los de tu lista)", store:"Amazon", url:AMZ("B0C3LMVL3N"),
+   pro:["Desde 6 meses","Blandos, sirven de mordedor"], con:["Juguete sencillo"], v:"Acertado para su edad."},
+  {n:"LEADSTAR en azul", store:"Amazon", url:"https://www.amazon.es/s?k=LEADSTAR+bloques+apilables+azul",
+   pro:["El mismo modelo"], con:["Solo cambia el color"]},
+  {n:"mushie vasos apilables, 8 tazas", store:"Amazon", url:AMZ("B08LT6NVXK"),
    pro:["Desde 6 meses","Muy valorado: más de 13.000 opiniones","Sirven también en el baño o la playa"], con:["Son vasos, no bloques blandos"]},
-  {n:"Moonkie cubos apilables de silicona, 7 piezas", store:"Amazon", url:AMZ("B09PHJK3GR"), price:17.99,
-   pro:["Silicona apta para alimentos: sirven de mordedor","Texturas en relieve","Más de 3.600 opiniones"], con:["Algo más caros"]}
+  {n:"Moonkie cubos apilables de silicona, 7 piezas", store:"Amazon", url:AMZ("B09PHJK3GR"),
+   pro:["Silicona apta para alimentos: sirven de mordedor","Texturas en relieve","Más de 3.600 opiniones"], con:[]}
  ]},
  {id:"juguete", multi:true, name:"Juguete de 12–18 meses", dest:"rm", why:"Para jugar entre los 12 y los 18 meses: hay juguetes de distintos tipos para elegir.", opts:[
-  {n:"VTech Andandín 2 en 1 (andador y correpasillos)", store:"PcComponentes", url:"https://www.pccomponentes.com/buscar/?query=vtech%20andandin", price:60.49,
-   pro:["Andador para los primeros pasos y después correpasillos","Panel de actividades con sonidos","En Amazon suele estar en torno a 50 €"], con:["Voluminoso: si vais en coche cabe; en avión, mejor en Madrid"], v:"Recomendado: es el que más va a usar entre los 12 y los 18 meses."},
-  {n:"Chicco Billy Walk&Ride 2 en 1", store:"Amazon", url:"https://www.amazon.es/s?k=Chicco+Billy+Walk+Ride", price:49.99,
+  {n:"VTech Andandín 2 en 1 (andador y correpasillos)", store:"PcComponentes", url:"https://www.pccomponentes.com/buscar/?query=vtech%20andandin",
+   pro:["Andador para los primeros pasos y después correpasillos","Panel de actividades con sonidos"], con:["Voluminoso: si vais en coche cabe; en avión, mejor en Madrid"], v:"Recomendado: es el que más va a usar entre los 12 y los 18 meses."},
+  {n:"Chicco Billy Walk&Ride 2 en 1", store:"Amazon", url:"https://www.amazon.es/s?k=Chicco+Billy+Walk+Ride",
    pro:["Ruedas grandes y estables","De 1 a 3 años"], con:["Sin panel de actividades"]},
-  {n:"LEGO DUPLO Caja de Ladrillos de Lujo", store:"Amazon", url:"https://www.amazon.es/s?k=LEGO+DUPLO+10914", price:44.25,
-   pro:["85 piezas con caja","Le dura años","Visto a 44,25 € en LDLC"], con:["LEGO lo recomienda desde 18 meses: guardadlo para más adelante"]},
-  {n:"LUDI cubo de manipulación con 12 bolas (meter y sacar)", store:"Amazon", url:AMZ("B09WRG5PFD"), price:13.95,
+  {n:"LEGO DUPLO Caja de Ladrillos de Lujo", store:"Amazon", url:"https://www.amazon.es/s?k=LEGO+DUPLO+10914",
+   pro:["85 piezas con caja","Le dura años"], con:["LEGO lo recomienda desde 18 meses: guardadlo para más adelante"]},
+  {n:"LUDI cubo de manipulación con 12 bolas (meter y sacar)", store:"Amazon", url:AMZ("B09WRG5PFD"),
    pro:["Desde 10 meses","Bolas blandas para aplastar","Se limpia con un paño"], con:["Juguete sencillo"]},
-  {n:"Melissa & Doug cubo de madera con 12 formas (encajable)", store:"Amazon", url:AMZ("B00005RF5G"), price:14.99,
+  {n:"Melissa & Doug cubo de madera con 12 formas (encajable)", store:"Amazon", url:AMZ("B00005RF5G"),
    pro:["Madera maciza","Más de 26.000 opiniones"], con:["La marca lo indica desde 2 años: le durará"]},
-  {n:"Hape Picafuerte, xilófono y martillo de madera", store:"Amazon", url:AMZ("B00712O2D6"), price:18.50,
+  {n:"Hape Picafuerte, xilófono y martillo de madera", store:"Amazon", url:AMZ("B00712O2D6"),
    pro:["Golpea las bolas que caen y suena el xilófono","Pintura al agua, no tóxica","Más de 17.000 opiniones"], con:["Hace ruido"]},
-  {n:"Goula gusanito de arrastre de madera", store:"Amazon", url:AMZ("B01BMOX8N8"), price:18.00,
+  {n:"Goula gusanito de arrastre de madera", store:"Amazon", url:AMZ("B01BMOX8N8"),
    pro:["Desde 12 meses: anima a caminar tirando de la cuerda","Ruedas con aros de goma"], con:["Necesita que ya camine"]},
-  {n:"Infantino pelotas con texturas", store:"Amazon", url:AMZ("B01EWU4BIU"), price:15.65,
+  {n:"Infantino pelotas con texturas", store:"Amazon", url:AMZ("B01EWU4BIU"),
    pro:["Desde 6 meses, sin BPA","Fáciles de agarrar; sirven en la dentición"], con:["No son para el baño"]},
-  {n:"Clementoni tambor con luces y sonidos", store:"Amazon", url:AMZ("B08QZQL8YS"), price:22.49,
+  {n:"Clementoni tambor con luces y sonidos", store:"Amazon", url:AMZ("B08QZQL8YS"),
    pro:["Desde 10 meses","Luces y distintos sonidos de percusión"], con:["Usa pilas","Hace ruido"]}
  ]},
  {id:"cuentos", multi:true, name:"Cuentos para su edad", dest:"rm", why:"Cuentos de cartón resistente para a partir de 1 año: con solapas, texturas, sonidos o mecanismos para que los toque él.", opts:[
-  {n:"El pollo Pepe (libro con pop-ups)", store:"Amazon", url:AMZ("8434856816"), price:12.30,
+  {n:"El pollo Pepe (libro con pop-ups)", store:"Amazon", url:AMZ("8434856816"),
    pro:["Un clásico, para niños a partir de 1 año","Pop-ups que le harán reír","Muy bien valorado: 4,8 de 5 (casi 2.000 opiniones)"], con:["Tapa dura y pop-ups de papel: mejor leerlo con él"]},
-  {n:"¿Dónde está el señor León? (solapas de tela y espejo)", store:"Amazon", url:AMZ("8408177621"), price:9.45,
+  {n:"¿Dónde está el señor León? (solapas de tela y espejo)", store:"Amazon", url:AMZ("8408177621"),
    pro:["Solapas de fieltro para buscar animales escondidos","Espejo sorpresa al final","Cartón, 10 páginas; 4,7 de 5 (448 opiniones)"], con:["Corto: se lee en un momento"]},
-  {n:"¡Cuac! ¡Cuac! (con texturas)", store:"Amazon", url:AMZ("8408064339"), price:7.55,
-   pro:["Texturas para tocar: la cola del conejo, el morro del cerdito…","Cartón, 14 páginas","El más barato"], con:["Los clientes lo ven más para 0–1 años"]},
-  {n:"Así suena la granja (Usborne, sonidos y texturas)", store:"Amazon", url:AMZ("1474929486"), price:14.20,
+  {n:"¡Cuac! ¡Cuac! (con texturas)", store:"Amazon", url:AMZ("8408064339"),
+   pro:["Texturas para tocar: la cola del conejo, el morro del cerdito…","Cartón, 14 páginas"], con:["Los clientes lo ven más para 0–1 años"]},
+  {n:"Así suena la granja (Usborne, sonidos y texturas)", store:"Amazon", url:AMZ("1474929486"),
    pro:["Al apretar las páginas suenan los animales de la granja","Con texturas","Cartón; 4,7 de 5 (417 opiniones)"], con:["El más ruidoso de los siete"]},
-  {n:"Buenas noches, Gorila (Peggy Rathmann)", store:"Amazon", url:AMZ("0399243003"), price:15.75,
+  {n:"Buenas noches, Gorila (Peggy Rathmann)", store:"Amazon", url:AMZ("0399243003"),
    pro:["Clásico para la hora de dormir, de 1 a 3 años","Casi sin texto: se cuenta con los dibujos","Cartón; 4,7 de 5 (742 opiniones)"], con:["Formato pequeño (17 × 13 cm)"]},
-  {n:"La pequeña oruga glotona (Eric Carle, cartón grande)", store:"Amazon", url:AMZ("8448871510"), price:15.15,
+  {n:"La pequeña oruga glotona (Eric Carle, cartón grande)", store:"Amazon", url:AMZ("8448871510"),
    pro:["El clásico de Eric Carle en cartón, de 0 a 3 años","Páginas con agujeros para meter el dedo","Formato grande (21 × 30 cm)"], con:["Edición nueva con pocas opiniones (39), aunque el cuento es muy conocido"]},
-  {n:"El pequeño libro de la noche (con mecanismos)", store:"Amazon", url:AMZ("8408126962"), price:9.45,
+  {n:"El pequeño libro de la noche (con mecanismos)", store:"Amazon", url:AMZ("8408126962"),
    pro:["5 mecanismos para manos pequeñas: mover los ojos del búho, encender una farola…","Cartón, de 1 a 2 años","4,7 de 5 (668 opiniones)"], con:["Los mecanismos son de cartón: mejor jugar con él"]}
  ]}
 ];
@@ -688,7 +685,6 @@ const normSt = v => STATUS.includes(v) ? v : (OLD[v] || "Pendiente");
 const taken = s => s.st !== "Pendiente";
 const bought = s => s.st === "Comprado" || s.st === "Envuelto";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const eur = n => n == null || !isFinite(n) ? "sin precio" : n.toLocaleString("es-ES",{minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits:2}) + " €";
 const safeUrl = u => { try { const x = new URL(String(u || "")); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } };
 const num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) && n >= 0 && n < 100000 ? Math.round(n*100)/100 : null; };
 const store = {get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
@@ -710,7 +706,7 @@ const FILTERS = [{k:"all", t:"Todos"}, {k:"free", t:"Libres"}, {k:"taken", t:"Re
 const passes = s => filter === "all" || (filter === "free" ? !taken(s) : taken(s));
 const list = () => ITEMS.concat(EXTRAS.map(x => ({id:x.id, name:x.name, dest:x.dest, extra:true,
  why: x.por ? `Lo ha añadido ${x.por}.` : "Añadido a la carta.",
- opts:[{n:x.name, store:x.store || "", url:x.url, price:x.price, pro:[], con:[]}]})));
+ opts:[{n:x.name, store:x.store || "", url:x.url, pro:[], con:[]}]})));
 const st = it => S[it.id] || (S[it.id] = {sel:0, st:"Pendiente", por:"", nota:"", dest:it.dest, pago:null, sorpresa:false, t:0});
 // Gifts with multi:true can be given several times: each option is its own reservable unit, saved as "<gift id><option index>"
 const subs = it => it.opts.map((o, j) => ({id: it.id + j, name: o.n, dest: it.dest, why: "", opts: [o], group: it.id, gi: j}));
@@ -722,15 +718,7 @@ const destOf = it => it.multi ? it.dest : st(it).dest;
 const photoKey = (it, j) => it.group ? `${it.group}-${it.gi}` : `${it.id}-${j}`;
 const iconOf = it => ICON[it.group || it.id] || ICON.regalo;
 const thumbOf = it => it.group && PHOTOS.has(photoKey(it, 0)) ? `<img src="fotos/${photoKey(it, 0)}.jpg" alt="" loading="lazy" width="44" height="44">` : iconOf(it);
-// Approximate total: a multi gift counts what has been reserved, or its first option while nothing is
-function totals(L){ let tot = 0, unk = 0;
- L.forEach(it => { let p;
-  if (it.multi) { const r = subs(it).filter(u => taken(st(u))); p = r.length ? r.reduce((a, u) => a + (priceOf(u, st(u)) ?? 0), 0) : it.opts[0].price; }
-  else p = priceOf(it, st(it));
-  if (p == null) unk++; else tot += p; });
- return `Total aproximado: ${eur(tot)}${unk ? ` (${unk} sin precio)` : ""}`; }
 const hidden = (it, s) => s.sorpresa && !MINE.has(it.id);
-const priceOf = (it, s) => s.pago != null ? s.pago : (it.opts[s.sel] || it.opts[0]).price;
 const saveLocal = () => { store.set("carta2-estado", S); store.set("carta2-extras", EXTRAS); };
 
 // ====== Pintado ======
@@ -761,7 +749,7 @@ function detHTML(it, s){
     ${PHOTOS.has(photoKey(it, j)) ? `<div class="ph"><img src="fotos/${photoKey(it, j)}.jpg" alt="${esc(o.n)}" loading="lazy" width="600" height="600"></div>`
      : `<div class="ph none">${iconOf(it)}</div>`}
     <div class="ob">
-    <div class="ot"><span class="on-badge">${it.group ? "" : j === s.sel ? "Elegido" : (j === 0 ? "Recomendado" : "Alternativa")}</span><span class="oprice${o.price == null ? " tbd" : ""}">${eur(o.price)}</span></div>
+    ${it.group ? "" : `<div class="ot"><span class="on-badge">${j === s.sel ? "Elegido" : (j === 0 ? "Recomendado" : "Alternativa")}</span></div>`}
     <p class="oname">${esc(o.n)}</p>
     ${o.url ? `<p class="meta"><a href="${esc(o.url)}" target="_blank" rel="noopener">Ver en ${esc(o.store || "la tienda")}</a></p>` : ""}
     ${o.pro.length || o.con.length ? `<ul class="pc">${o.pro.map(x => `<li class="p">${esc(x)}</li>`).join("")}${o.con.map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -781,12 +769,12 @@ function detHTML(it, s){
 }
 
 function cardHTML(it, idx){
- const s = st(it), o = it.opts[s.sel] || it.opts[0], p = priceOf(it, s), open = openId === it.id;
+ const s = st(it), o = it.opts[s.sel] || it.opts[0], open = openId === it.id;
  return `<article class="g${taken(s) ? " taken" : ""}${open ? " open" : ""}" id="g-${it.id}" data-id="${it.id}">
   <button class="row" type="button" data-open="${it.id}" aria-expanded="${open}">
    <span class="ico">${thumbOf(it)}</span>
    <span class="nm">${esc(it.name)}</span>
-   <span class="pr${p == null ? " tbd" : ""}">${eur(p)}${CHEV}</span>
+   <span class="pr">${CHEV}</span>
    <span class="op">${esc(it.group ? (o.store ? "En " + o.store : "") : o.n)}</span>
   </button>
   <div class="act">${actionHTML(it, s)}</div>
@@ -831,7 +819,6 @@ function render(){
  document.getElementById("bar").innerHTML = FILTERS.map(f => `<button type="button" data-filter="${f.k}" aria-pressed="${filter === f.k}">${f.t}<b>${count[f.k]}</b></button>`).join("");
  document.getElementById("sBig").innerHTML = `${got}<small>/${L.length}</small>`;
  document.getElementById("sLine1").innerHTML = `<b>regalos ya tienen dueño</b>`;
- document.getElementById("sLine2").textContent = totals(L);
  document.getElementById("cane").style.width = (L.length ? got/L.length*100 : 0) + "%";
 }
 
@@ -893,11 +880,10 @@ function change(it, patch, fromEl, quiet){
  const s = st(it), was = bought(s) || s.st === "Reservado";
  Object.assign(s, patch, {t: Date.now()});
  saveLocal();
- if (!quiet) render(); else paintSummaryOnly();
+ if (!quiet) render();
  if (!was && taken(s) && fromEl) boom(fromEl);
  Sync.push("regalo", it.id, s, quiet ? 700 : 0);
 }
-function paintSummaryOnly(){ document.getElementById("sLine2").textContent = totals(list()); }
 
 function removeExtra(id){ const x = EXTRAS.find(e => e.id === id); EXTRAS = EXTRAS.filter(e => e.id !== id); delete S[id]; openId = null; saveLocal(); render();
  if (x) Sync.push("extra", id, {...x, borrado:true, t:Date.now()}, 0); }
@@ -911,7 +897,7 @@ document.getElementById("addForm").addEventListener("submit", e => {
  if (raw && !url) { out.textContent = "El enlace tiene que empezar por https://"; return; }
  const x = {id:"x" + Date.now().toString(36) + Math.random().toString(36).slice(2,5), name, url,
   store: (f.aStore.value.trim() || (url ? new URL(url).hostname.replace(/^www\./, "") : "")).slice(0,30),
-  price: num(f.aPrice.value), dest: "pn", por: myName, t: Date.now()};
+  dest: "pn", por: myName, t: Date.now()};
  EXTRAS.push(x); saveLocal(); f.reset(); out.textContent = `Añadido: ${name}.`; render();
  document.getElementById("g-" + x.id).scrollIntoView({behavior:"smooth", block:"center"});
  Sync.push("extra", x.id, x, 0);
@@ -958,10 +944,10 @@ document.getElementById("copy").addEventListener("click", async () => {
  const T = ["Carta de Gabriel a Papá Noel y a los Reyes Magos", ""];
  const line = (it, s) => s.st === "Pendiente" ? "Sin reservar" : s.st + (s.por && !s.sorpresa ? " por " + s.por : "");
  SECTIONS.forEach(sec => { list().filter(it => destOf(it) === sec.k).forEach(it => {
-  if (!it.multi) { const s = st(it); T.push(`- ${it.name}: ${eur(priceOf(it, s))}. ${line(it, s)}`); return; }
+  if (!it.multi) { const s = st(it); T.push(`- ${it.name}: ${line(it, s)}`); return; }
   const r = subs(it).filter(u => taken(st(u)));
   T.push(`- ${it.name} (se pueden regalar varios): ${r.length ? "" : "ninguno reservado todavía"}`);
-  r.forEach(u => T.push(`   · ${u.name}: ${eur(priceOf(u, st(u)))}. ${line(u, st(u))}`)); }); });
+  r.forEach(u => T.push(`   · ${u.name}: ${line(u, st(u))}`)); }); });
  T.push("");
  if (/^https:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href)) T.push("Reserva lo que vayas a regalar aquí: " + location.href);
  try { await navigator.clipboard.writeText(T.join("\n")); document.getElementById("msg").textContent = "Copiada. Pégala en WhatsApp."; }
@@ -974,7 +960,7 @@ function setSync(kind, html){ document.getElementById("dot").className = "dot " 
 function cleanRegalo(it, v){ return {sel: Math.min(Math.max(0, +v.sel || 0), it.opts.length - 1), st: normSt(v.st), por: String(v.por || "").slice(0,40), nota: String(v.nota || "").slice(0,300),
  dest: SECTIONS.some(x => x.k === v.dest) ? v.dest : it.dest, pago: num(v.pago), sorpresa: v.sorpresa === true, t: +v.t || 0}; }
 function cleanExtras(arr){ return (arr || []).filter(v => v && !v.borrado && typeof v.name === "string" && /^x[a-z0-9]{4,22}$/.test(v.id))
- .map(v => ({id:v.id, name:v.name.slice(0,60), url:safeUrl(v.url), store:String(v.store || "").slice(0,30), price:num(v.price), dest: SECTIONS.some(x => x.k === v.dest) ? v.dest : "pn", por:String(v.por || "").slice(0,40), t:+v.t || 0}))
+ .map(v => ({id:v.id, name:v.name.slice(0,60), url:safeUrl(v.url), store:String(v.store || "").slice(0,30), dest: SECTIONS.some(x => x.k === v.dest) ? v.dest : "pn", por:String(v.por || "").slice(0,40), t:+v.t || 0}))
  .sort((a,b) => a.t - b.t); }
 // Mezcla lo que llega de fuera: gana el cambio más reciente de cada regalo
 function applyRemote(data){
